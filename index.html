@@ -5,16 +5,75 @@
 <meta name="theme-color" content="#101827"><title>TaskTaka</title>
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--panel:#131f32;--text:#f4f7fb;--muted:#9eacc0;--green:#37d39a;--line:#26364d}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101d31 65%,#0b1220);color:var(--text);font:16px system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
-.wrap{max-width:1050px;margin:auto;padding:22px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#39d49a,#2788e8);display:grid;place-items:center;color:#061421;font-weight:900}.pill{border:1px solid #35506c;color:#b9c9dc;padding:7px 11px;border-radius:99px;font-size:12px}
-.hero{background:linear-gradient(120deg,#173d42,#183252 60%,#25345b);border:1px solid #31546b;border-radius:24px;padding:24px;margin-bottom:18px}.eyebrow{color:#80e8c0;font-size:13px;font-weight:700}.hero h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.hero p{color:#c3d2e1;max-width:620px;line-height:1.6;margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:18px}.stat small,.muted{color:var(--muted)}.amount{font-size:28px;font-weight:800;margin-top:6px}.progress{height:9px;background:#293950;border-radius:20px;overflow:hidden;margin:13px 0 7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#38d39b,#6ea8fe);border-radius:20px}.section{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section h2{font-size:19px;margin:0}.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.task{display:flex;justify-content:space-between;align-items:center;gap:12px}.task h3{font-size:16px;margin:0 0 5px}.task p{font-size:13px;color:var(--muted);margin:0}.reward{color:#80e8c0;font-weight:800;white-space:nowrap}
-.btn{border:0;background:var(--green);color:#062018;font-weight:800;padding:11px 15px;border-radius:12px;cursor:pointer}.btn.secondary{background:#243750;color:#dce9f8;border:1px solid #3b526d}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}input{background:#0d1727;border:1px solid #344861;color:white;padding:12px;border-radius:11px;width:100%;margin:7px 0 12px;font:inherit}label{font-size:13px;color:#c5d1df}.notice{font-size:12px;color:#aab9ca;line-height:1.55;margin-top:15px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e6fff5;color:#092319;padding:12px 18px;border-radius:12px;display:none;box-shadow:0 8px 30px #0008;max-width:90%;z-index:5}.auth{max-width:510px;margin:5vh auto 30px}.auth h2{margin-top:0}.auth .btn{width:100%;margin:5px 0}.tabs{display:flex;gap:8px;margin-bottom:15px}.tabs button{flex:1}.hidden{display:none!important}.error{color:#ffb4b4;font-size:13px;min-height:20px}.userline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-@media(max-width:700px){.grid{grid-template-columns:1fr}.tasks{grid-template-columns:1fr}.top{align-items:flex-start}.hero{padding:20px}.wrap{padding:16px 13px 45px}}
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#f4f7fb;--muted:#9eacc0;--green:#39d6a0;--line:#263b55;--blue:#5d9cff;--shadow:0 16px 42px #0004}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17334a 0,transparent 34%),radial-gradient(ellipse at 100% 25%,#162b49 0,transparent 30%),var(--bg);color:var(--text);font:16px system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:22px 18px 100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px;padding:12px 15px;border:1px solid #ffffff12;background:#0d1a2bdc;backdrop-filter:blur(16px);border-radius:20px;box-shadow:var(--shadow);position:sticky;top:10px;z-index:8}
+.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:850;letter-spacing:-.5px}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(135deg,#47e5ac,#5797ff);display:grid;place-items:center;color:#071725;font-weight:950;box-shadow:0 7px 20px #39d6a044}
+.pill{border:1px solid #35506c;color:#b9c9dc;padding:7px 11px;border-radius:99px;font-size:12px;background:#ffffff06}
+.hero{background:linear-gradient(118deg,#164b49,#173b5d 58%,#343d70);border:1px solid #6adbb044;border-radius:27px;padding:30px;margin-bottom:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:30px;top:5px;font-size:110px;color:#ffffff12}
+.eyebrow{color:#9af3d0;font-size:13px;font-weight:800;letter-spacing:.4px}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:9px 0;letter-spacing:-1px}
+.hero p{color:#d0e0ef;max-width:650px;line-height:1.7;margin:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}
+.card{background:linear-gradient(145deg,#14243a,#101c2e);border:1px solid #ffffff12;border-radius:21px;padding:19px;box-shadow:0 8px 28px #0002}
+.stat{position:relative;overflow:hidden;min-height:125px}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:#39d6a010;right:-28px;bottom:-35px}
+.stat small,.muted{color:var(--muted)}
+.amount{font-size:29px;font-weight:850;margin-top:8px;letter-spacing:-.5px}
+.progress{height:9px;background:#293950;border-radius:20px;overflow:hidden;margin:13px 0 7px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#38d39b,#6ea8fe);border-radius:20px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 13px;gap:10px}
+.section h2{font-size:20px;margin:0}
+.tasks{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.task{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.task h3{font-size:16px;margin:0 0 5px}
+.task p{font-size:13px;color:var(--muted);margin:0}
+.reward{color:#80e8c0;font-weight:850;white-space:nowrap;margin-bottom:7px}
+.btn{border:0;background:linear-gradient(135deg,#42e0a8,#24bd91);color:#062018;font-weight:850;padding:12px 17px;border-radius:13px;cursor:pointer;box-shadow:0 6px 18px #28c99720;transition:transform .18s,filter .18s}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#1b304a;color:#dce9f8;border:1px solid #38516d;box-shadow:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+input{background:#0b1728;border:1px solid #344861;color:white;padding:13px 14px;border-radius:13px;width:100%;margin:8px 0 14px;font:inherit;outline:none;transition:border .2s,box-shadow .2s}
+input:focus{border-color:#42d8a4;box-shadow:0 0 0 3px #42d8a422}
+input[type=file]{padding:12px;font-size:14px}
+label{font-size:13px;color:#c5d1df;font-weight:650}
+.notice{font-size:12px;color:#aab9ca;line-height:1.65;margin-top:15px}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e6fff5;color:#092319;padding:12px 18px;border-radius:14px;display:none;box-shadow:0 8px 30px #0008;max-width:90%;z-index:30}
+.auth{max-width:510px;margin:5vh auto 30px}
+.auth h2{margin-top:0}
+.auth .btn{width:100%;margin:5px 0}
+.tabs{display:flex;gap:8px;margin-bottom:15px}
+.tabs button{flex:1}
+.hidden{display:none!important}
+.error{color:#ffb4b4;font-size:13px;min-height:20px}
+.userline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+#adminPanel{scroll-margin-top:95px}
+#appView>section,#appView>.section{scroll-margin-top:95px}
+#farmList .card{background:#12243a}
+#shopProducts .card{overflow:hidden}
+#shopProducts img{border-radius:14px}
+hr{border-color:#ffffff16!important}
+.bottom-nav{display:flex;position:fixed;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));padding:8px;gap:5px;border:1px solid #ffffff1a;border-radius:20px;background:#0d1a2bed;backdrop-filter:blur(18px);box-shadow:0 12px 38px #0009}
+.bottom-nav button{flex:1;border:0;background:transparent;color:#aabbd0;border-radius:13px;padding:9px 5px;font:700 12px system-ui;cursor:pointer}
+.bottom-nav button span{display:block;font-size:18px;margin-bottom:2px}
+.bottom-nav button.active{background:#1b3b48;color:#78edc0}
+body.light{color-scheme:light;--bg:#edf3f8;--panel:#fff;--panel2:#fff;--text:#14243a;--muted:#607187;--line:#d7e1ec;background:linear-gradient(145deg,#f3f7fb,#e8f0f7);color:var(--text)}
+body.light .top,body.light .card{background:#fff;border-color:#dce5ef}
+body.light input{background:#f5f8fc;color:#17263a;border-color:#ccd8e5}
+body.light .bottom-nav{background:#ffffffed;border-color:#dce5ef}
+body.light .bottom-nav button{color:#53677e}
+body.light .bottom-nav button.active{background:#e0f8ef;color:#087b57}
+body.light .btn.secondary{background:#eaf0f7;color:#20354d;border-color:#d3dfeb}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.tasks{grid-template-columns:1fr}.top{top:6px}.hero{padding:23px}.wrap{padding:13px 12px 105px}.card{padding:16px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px;min-height:110px}.amount{font-size:24px}.brand{font-size:20px}.top{padding:10px}}
 </style></head>
 <body><main class="wrap">
-<header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><span class="pill">Firebase Auth + Firestore</span></header>
+<header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
 <section id="authView" class="card auth">
 <h2>TaskTaka অ্যাকাউন্ট</h2><p class="muted">ইমেইল দিয়ে অ্যাকাউন্ট খুলুন অথবা Google দিয়ে প্রবেশ করুন।</p>
 <div class="tabs"><button class="btn" id="loginTab">লগইন</button><button class="btn secondary" id="signupTab">রেজিস্ট্রেশন</button></div>
@@ -43,7 +102,7 @@
 </div><div id="adminProducts" class="notice">পণ্য লোড হচ্ছে…</div>
 <h3>Shop Orders — অর্ডার</h3><div id="adminShopOrders" class="notice">লোড হচ্ছে…</div>
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Farm বুকিং</h3><div id="adminFarmBookings" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>ডেমো Withdrawal Requests</h3><div id="adminWithdrawals" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>ব্যবহারকারী তালিকা</h3><div id="adminUserCount" class="muted">লোড হচ্ছে…</div><div id="adminUsers" class="notice">লোড হচ্ছে…</div></section>
-<section class="card" style="margin:16px 0">
+<section id="farmsSection" class="card" style="margin:16px 0">
  <div class="section"><h2>All Farms</h2><span class="pill">ডেমো প্রকল্প</span></div>
  <div class="tabs"><button class="btn" id="regularFarms">Regular</button><button class="btn secondary" id="shariahFarms">Shariah</button></div>
  <div id="farmList" class="tasks"></div>
@@ -57,13 +116,13 @@
   <h4>আমার ডেমো অনুরোধ</h4><div id="myWithdrawals" class="notice">লোড হচ্ছে…</div>
  </div>
 </section>
-<section class="card" style="margin:16px 0">
+<section id="shopSection" class="card" style="margin:16px 0">
 <div class="section"><h2>Demo Coin Shop</h2><span class="pill">শুধু ডেমো</span></div>
 <p class="notice">পণ্যের দাম ও কমিশন Demo Coins-এ দেখানো হয়। এখানে কোনো টাকা জমা/পেমেন্ট হয় না, কয়েন কেনা বা নগদে রূপান্তর করা যায় না। অর্ডার কেবল পরীক্ষামূলক অনুরোধ।</p>
 <div id="shopProducts" class="tasks">পণ্য লোড হচ্ছে…</div>
 <h3>আমার অর্ডার</h3><div id="myShopOrders" class="notice">লোড হচ্ছে…</div>
 </section>
-<section class="hero"><div class="eyebrow">ছোট কাজ • পরিষ্কার হিসাব</div><h1>কাজ সম্পন্ন করুন, অগ্রগতি দেখুন</h1><p>TaskTaka-এর নমুনা ড্যাশবোর্ড। এখানে দেখানো টাস্ক, পয়েন্ট ও উত্তোলনের অনুরোধ পরীক্ষামূলক—কোনো বাস্তব টাকা বা পেমেন্ট নেই।</p></section>
+<section id="homeSection" class="hero"><div class="eyebrow">ছোট কাজ • পরিষ্কার হিসাব</div><h1>কাজ সম্পন্ন করুন, অগ্রগতি দেখুন</h1><p>TaskTaka-এর নমুনা ড্যাশবোর্ড। এখানে দেখানো টাস্ক, পয়েন্ট ও উত্তোলনের অনুরোধ পরীক্ষামূলক—কোনো বাস্তব টাকা বা পেমেন্ট নেই।</p></section>
 <section class="grid">
 <div class="card stat"><small>পর্যালোচনাধীন টাস্ক</small><div class="amount" id="pendingCount">০</div><small>অ্যাডমিন যাচাই করবে</small></div>
 <div class="card stat"><small>অনুমোদিত টাস্ক</small><div class="amount" id="approvedCount">০</div><small>যাচাই সম্পন্ন</small></div>
@@ -71,7 +130,7 @@
 <div class="card stat"><small>অ্যাকাউন্ট</small><div class="amount" style="font-size:19px">সুরক্ষিত</div><small>ব্যালেন্স ক্লায়েন্ট বদলাতে পারবে না</small></div>
 </section>
 <section class="card"><h2>টাস্ক যাচাই ব্যবস্থা</h2><p class="muted">টাস্ক জমা দিলে তা Firestore-এ Pending হিসেবে সংরক্ষিত হবে। অনুমোদনের আগে কোনো পয়েন্ট বা টাকা যোগ হবে না।</p><div id="taskMessage" class="notice" aria-live="polite"></div></section>
-<div class="section"><h2>নমুনা টাস্ক</h2><span class="pill">পরীক্ষামূলক</span></div>
+<div id="tasksSection" class="section"><h2>নমুনা টাস্ক</h2><span class="pill">পরীক্ষামূলক</span></div>
 <section class="tasks">
 <article class="card task"><div><h3>প্রোফাইল তথ্য পড়ুন</h3><p>নমুনা তথ্য যাচাই</p></div><div style="text-align:right"><div class="reward">+৫০ পয়েন্ট</div><button class="btn taskBtn" data-id="profile" data-title="প্রোফাইল তথ্য পড়ুন" data-points="50">জমা দিন</button></div></article>
 <article class="card task"><div><h3>নিরাপত্তা নির্দেশনা</h3><p>অ্যাকাউন্ট সুরক্ষা সম্পর্কে জানুন</p></div><div style="text-align:right"><div class="reward">+৭৫ পয়েন্ট</div><button class="btn taskBtn" data-id="safety" data-title="নিরাপত্তা নির্দেশনা" data-points="75">জমা দিন</button></div></article>
@@ -81,7 +140,7 @@
 <section class="card" style="margin-top:18px"><h2>আমার টাস্কের অবস্থা</h2><div id="submissionList" class="notice">লোড হচ্ছে…</div></section>
 <section class="card" style="margin-top:18px"><h2>উত্তোলন</h2><p class="muted">বাস্তব ব্যালেন্স ও উত্তোলন এখনো চালু নয়। যাচাইকৃত সার্ভার এবং অনুমোদিত পেমেন্ট ব্যবস্থা তৈরি না হওয়া পর্যন্ত কোনো টাকা পাঠানো হবে না।</p><button class="btn secondary" disabled>উত্তোলন বন্ধ</button></section>
 </section>
-</main><div class="toast" id="toast"></div>
+</main><nav class="bottom-nav hidden" id="bottomNav" aria-label="প্রধান নেভিগেশন"><button class="active" data-target="homeSection"><span>⌂</span>হোম</button><button data-target="tasksSection"><span>✓</span>টাস্ক</button><button data-target="shopSection"><span>▣</span>শপ</button><button data-target="farmsSection"><span>♧</span>ফার্ম</button></nav><div class="toast" id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -110,6 +169,11 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();setError();
 $("googleBtn").onclick=async()=>{setError();try{await signInWithPopup(auth,googleProvider);}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){await signInWithRedirect(auth,googleProvider);}else setError(friendlyError(e));}};
 $("resetBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){setError("আগে ইমেইল লিখুন, তারপর চাপুন।");return;}try{await sendPasswordResetEmail(auth,email);toast("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");}catch(e){setError(friendlyError(e));}};
 $("logoutBtn").onclick=()=>signOut(auth);
+$("themeToggle").onclick=()=>{document.body.classList.toggle("light");$("themeToggle").textContent=document.body.classList.contains("light")?"🌙 ডার্ক":"☀️ লাইট";};
+$("bottomNav").querySelectorAll("button[data-target]").forEach(button=>button.onclick=()=>{
+ const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+ $("bottomNav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));
+});
 getRedirectResult(auth).catch(e=>setError(friendlyError(e)));
 
 const taskDefinitions={
@@ -443,5 +507,5 @@ document.querySelectorAll(".taskBtn").forEach(b=>b.onclick=async()=>{
   toast(e.code==="permission-denied"?"Firestore Rules আপডেট/Publish হয়েছে কি না দেখুন।":friendlyError(e));
  }
 });
-onAuthStateChanged(auth,async user=>{currentUser=user;if(user){try{await ensureUserProfile(user);$("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");$("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");$("authView").classList.add("hidden");$("appView").classList.remove("hidden");await loadSubmissions();renderFarms();await loadFarmBookings();await loadGoatFarmDemo();await loadShopProducts();await loadMyShopOrders();}catch(e){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");setError("প্রোফাইল সংরক্ষণ হয়নি: "+friendlyError(e));}}else{$("adminToggle").classList.add("hidden");$("adminPanel").classList.add("hidden");$("authView").classList.remove("hidden");$("appView").classList.add("hidden");}});
+onAuthStateChanged(auth,async user=>{currentUser=user;if(user){try{await ensureUserProfile(user);$("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");$("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("bottomNav").classList.remove("hidden");await loadSubmissions();renderFarms();await loadFarmBookings();await loadGoatFarmDemo();await loadShopProducts();await loadMyShopOrders();}catch(e){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");setError("প্রোফাইল সংরক্ষণ হয়নি: "+friendlyError(e));}}else{$("adminToggle").classList.add("hidden");$("adminPanel").classList.add("hidden");$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("bottomNav").classList.add("hidden");}});
 </script></body></html>
