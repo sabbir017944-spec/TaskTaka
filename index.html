@@ -62,6 +62,20 @@ hr{border-color:#ffffff16!important}
 .bottom-nav button{flex:1;border:0;background:transparent;color:#aabbd0;border-radius:13px;padding:9px 5px;font:700 12px system-ui;cursor:pointer}
 .bottom-nav button span{display:block;font-size:18px;margin-bottom:2px}
 .bottom-nav button.active{background:#1b3b48;color:#78edc0}
+.shop-tools{display:flex;gap:10px;align-items:center;margin:12px 0 16px;flex-wrap:wrap}
+.shop-tools input{flex:1;min-width:190px;margin:0}
+.shop-tools .pill{white-space:nowrap}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#shopProducts .card{padding:12px;display:flex;flex-direction:column;gap:7px}
+#shopProducts .card img{height:190px!important;object-fit:cover;transition:transform .35s}
+#shopProducts .card:hover img{transform:scale(1.025)}
+#shopProducts .card h3{margin:7px 0 0;font-size:17px}
+#shopProducts .card p{margin:3px 0}
+#shopProducts .card .btn{margin-top:auto}
+#productImagePreview img{display:block;width:100%;max-height:190px;object-fit:contain;border-radius:14px;margin-top:10px;background:#07111e}
+body.light .shop-tools input{background:#f5f8fc;color:#17263a}
+@media(max-width:760px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.product-grid{grid-template-columns:1fr}.shop-tools{align-items:stretch}.shop-tools input{min-width:100%}}
 body.light{color-scheme:light;--bg:#edf3f8;--panel:#fff;--panel2:#fff;--text:#14243a;--muted:#607187;--line:#d7e1ec;background:linear-gradient(145deg,#f3f7fb,#e8f0f7);color:var(--text)}
 body.light .top,body.light .card{background:#fff;border-color:#dce5ef}
 body.light input{background:#f5f8fc;color:#17263a;border-color:#ccd8e5}
@@ -169,7 +183,9 @@ $("authForm").addEventListener("submit",async e=>{e.preventDefault();setError();
 $("googleBtn").onclick=async()=>{setError();try{await signInWithPopup(auth,googleProvider);}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){await signInWithRedirect(auth,googleProvider);}else setError(friendlyError(e));}};
 $("resetBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){setError("আগে ইমেইল লিখুন, তারপর চাপুন।");return;}try{await sendPasswordResetEmail(auth,email);toast("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।");}catch(e){setError(friendlyError(e));}};
 $("logoutBtn").onclick=()=>signOut(auth);
-$("themeToggle").onclick=()=>{document.body.classList.toggle("light");$("themeToggle").textContent=document.body.classList.contains("light")?"🌙 ডার্ক":"☀️ লাইট";};
+try{if(localStorage.getItem("tasktaka-theme")==="light")document.body.classList.add("light");}catch(e){}
+$("themeToggle").textContent=document.body.classList.contains("light")?"🌙 ডার্ক":"☀️ লাইট";
+$("themeToggle").onclick=()=>{document.body.classList.toggle("light");const light=document.body.classList.contains("light");$("themeToggle").textContent=light?"🌙 ডার্ক":"☀️ লাইট";try{localStorage.setItem("tasktaka-theme",light?"light":"dark");}catch(e){}};
 $("bottomNav").querySelectorAll("button[data-target]").forEach(button=>button.onclick=()=>{
  const target=$(button.dataset.target);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
  $("bottomNav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b===button));
@@ -257,9 +273,20 @@ function safeProductImage(url){
  const s=String(url||"").trim();
  return /^https:\/\//i.test(s)||/^data:image\/jpeg;base64,/i.test(s)?s:"";
 }
+let productPreviewUrl="";
 $("productImage").addEventListener("change",()=>{
  const file=$("productImage").files?.[0];
- $("productImagePreview").textContent=file?("নির্বাচিত ছবি: "+file.name):"এখনো ছবি নির্বাচন করা হয়নি।";
+ if(productPreviewUrl)URL.revokeObjectURL(productPreviewUrl);
+ productPreviewUrl="";
+ if(!file){$("productImagePreview").textContent="এখনো ছবি নির্বাচন করা হয়নি।";return;}
+ $("productImagePreview").innerHTML="";
+ const caption=document.createElement("div");caption.textContent="নির্বাচিত ছবি: "+file.name;
+ $("productImagePreview").append(caption);
+ if(file.type.startsWith("image/")){
+  productPreviewUrl=URL.createObjectURL(file);
+  const preview=document.createElement("img");preview.src=productPreviewUrl;preview.alt="পণ্যের ছবির Preview";
+  $("productImagePreview").append(preview);
+ }
 });
 async function uploadProductImage(file){
  if(!file)return "";
@@ -310,12 +337,20 @@ function productCard(p){
  <button class="btn" data-order-product="${escapeHtml(p.id)}">ডেমো অর্ডার</button>
  </article>`;
 }
+let cachedShopProducts=[];
+function renderShopProducts(){
+ const q=($("shopSearch")?.value||"").trim().toLocaleLowerCase();
+ const filtered=cachedShopProducts.filter(p=>(String(p.name||"")+" "+String(p.description||"")).toLocaleLowerCase().includes(q));
+ $("shopCount").textContent=bn(filtered.length)+"টি পণ্য";
+ $("shopProducts").innerHTML=filtered.length?filtered.map(productCard).join(""):'<div class="card muted">কোনো পণ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
+ $("shopProducts").querySelectorAll("[data-order-product]").forEach(b=>b.onclick=()=>requestDemoOrder(b.dataset.orderProduct));
+}
+$("shopSearch")?.addEventListener("input",renderShopProducts);
 async function loadShopProducts(){
  if(!currentUser)return;
  const snap=await getDocs(collection(db,"shopProducts"));
- const products=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);
- $("shopProducts").innerHTML=products.length?products.map(productCard).join(""):"এখনো কোনো পণ্য যোগ করা হয়নি।";
- $("shopProducts").querySelectorAll("[data-order-product]").forEach(b=>b.onclick=()=>requestDemoOrder(b.dataset.orderProduct));
+ cachedShopProducts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);
+ renderShopProducts();
 }
 async function requestDemoOrder(productId){
  try{
