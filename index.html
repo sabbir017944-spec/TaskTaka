@@ -107,6 +107,57 @@ body.light .bottom-nav button.active{background:#e0f8ef;color:#087b57}
 body.light .btn.secondary{background:#eaf0f7;color:#20354d;border-color:#d3dfeb}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.tasks{grid-template-columns:1fr}.top{top:6px}.hero{padding:23px}.wrap{padding:13px 12px 105px}.card{padding:16px}}
 @media(max-width:390px){.grid{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px;min-height:110px}.amount{font-size:24px}.brand{font-size:20px}.top{padding:10px}}
+
+/* UNIQUE-inspired clean storefront redesign */
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#f7f7f7;--text:#171717;--muted:#777;--green:#e50914;--line:#e5e5e5;--blue:#222;--shadow:0 2px 12px #0000000a}
+body{background:#fff!important;color:#171717!important;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+.wrap{max-width:760px;padding:0 0 100px}
+.top{position:sticky;top:0;border:0;border-bottom:1px solid #e5e5e5;border-radius:0;background:#fff;color:#111;box-shadow:none;padding:14px 18px;margin:0;z-index:30}
+.brand{font-size:18px;letter-spacing:2px;color:#111}
+.logo{width:38px;height:38px;border-radius:0;background:#e50914;color:#fff;box-shadow:none}
+.pill{border-radius:0;border:1px solid #ddd;color:#666;background:#fff}
+#appView{display:flex;flex-direction:column;gap:0}
+#appView>.userline{padding:10px 18px;margin:0;justify-content:space-between;background:#fff}
+#homeSection{order:1;margin:0!important;border:0;border-radius:0;min-height:420px;padding:28px 22px;background:linear-gradient(180deg,#1118,#1119),linear-gradient(135deg,#777,#333);color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+#homeSection .eyebrow{color:#fff;letter-spacing:2px}
+#homeSection h1{font-size:clamp(30px,7vw,42px);line-height:1.2}
+#homeSection p{color:#eee}
+#appView>.grid{order:2;margin:0;padding:18px 14px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#appView>.grid .card{background:#f5f5f5;border:1px solid #e5e5e5;border-radius:0;box-shadow:none;color:#111}
+#appView>.grid .amount{font-size:26px}
+#shopSection{order:3;margin:0!important;padding:22px 15px;border:0;border-radius:0;background:#fff}
+#shopSection>.section h2{font-size:27px}
+#shopSection>.section:before{content:"SHOP";display:block;color:#e50914;font-size:12px;letter-spacing:3px;font-weight:800;position:absolute;transform:translateY(-23px)}
+#shopSection .notice{color:#777}
+#shopProducts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#shopProducts .card{padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;gap:5px!important}
+#shopProducts .card img{height:220px!important;border-radius:0!important;object-fit:cover}
+#shopProducts .card h3{font-size:16px;padding:0 2px}
+#shopProducts .card .reward{color:#171717;padding:0 2px}
+#shopProducts .card .notice{font-size:12px;padding:0 2px}
+#shopProducts .card .btn{border-radius:0;background:#111;color:#fff;box-shadow:none;margin:5px 0 0}
+#farmsSection{order:8;margin:0!important;border:0;border-radius:0;background:#fafafa}
+#tasksSection{order:5;padding:18px 15px;margin:0}
+#appView>section.tasks{order:6;padding:0 15px}
+#appView>section.card{border-radius:0;box-shadow:none;border:0;border-top:1px solid #eee;background:#fff}
+#appView>section.card:not(#adminPanel){padding:18px 15px}
+#appView>.userline{order:9}
+#ordersSection{order:4;margin:0!important;padding:22px 15px;border-top:8px solid #f5f5f5}
+#dailySection{order:6;margin:0!important;padding:22px 15px;border-top:8px solid #f5f5f5}
+#teamSection{order:7;margin:0!important;padding:22px 15px;border-top:8px solid #f5f5f5}
+#profileSection{order:9;margin:0!important;padding:22px 15px;border-top:8px solid #f5f5f5}
+.card{border-radius:0;border-color:#e5e5e5;box-shadow:none;background:#fff;color:#171717}
+.btn{border-radius:0;background:#111;color:#fff;box-shadow:none}
+.btn.secondary{background:#fff;color:#111;border:1px solid #bbb;box-shadow:none}
+input{border-radius:0;background:#fff;color:#111;border:1px solid #ccc}
+.bottom-nav{bottom:0;left:0;transform:none;width:100%;max-width:760px;margin:auto;border:0;border-top:1px solid #ddd;border-radius:0;background:#fffffff2;box-shadow:none;padding:6px 4px;gap:0}
+.bottom-nav button{border-radius:0;color:#777;padding:7px 2px;font-size:11px}
+.bottom-nav button span{font-size:23px}
+.bottom-nav button.active{background:#fff;color:#111;position:relative}
+.bottom-nav button.active:before{content:"";position:absolute;top:-6px;left:35%;right:35%;height:3px;background:#e50914}
+.auth{background:#fff;color:#111;border-radius:0;box-shadow:none;border:0}
+body.light{background:#fff;color:#111}
+@media(max-width:430px){.wrap{padding-bottom:80px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#shopProducts .card img{height:190px!important}.hero{border-radius:0}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
@@ -156,7 +207,28 @@ body.light .btn.secondary{background:#eaf0f7;color:#20354d;border-color:#d3dfeb}
 <div class="section"><h2>Demo Coin Shop</h2><span class="pill">শুধু ডেমো</span></div>
 <p class="notice">পণ্যের দাম ও কমিশন Demo Coins-এ দেখানো হয়। এখানে কোনো টাকা জমা/পেমেন্ট হয় না, কয়েন কেনা বা নগদে রূপান্তর করা যায় না। অর্ডার কেবল পরীক্ষামূলক অনুরোধ।</p>
 <div id="shopProducts" class="tasks">পণ্য লোড হচ্ছে…</div>
-<h3>আমার অর্ডার</h3><div id="myShopOrders" class="notice">লোড হচ্ছে…</div>
+<h3>আমার অর্ডার</h3><div class="notice">অর্ডারের তালিকা অর্ডার ট্যাবে দেখুন।</div>
+</section>
+<section id="ordersSection" class="card hidden">
+<div class="section"><h2>আমার অর্ডার</h2><span class="pill">ORDERS</span></div>
+<div class="grid"><div class="card"><small>মোট অর্ডার</small><div class="amount" id="myOrderCount">০</div></div><div class="card"><small>অবস্থা</small><div class="amount">ডেমো</div></div></div>
+<div id="myShopOrders" class="notice">অর্ডার লোড হচ্ছে…</div>
+</section>
+<section id="dailySection" class="card hidden">
+<div class="eyebrow" style="color:#e50914">DAILY</div><h2>দৈনিক কার্যক্রম</h2>
+<p class="muted">প্রতিদিন অ্যাপের নতুন কাজ ও নির্দেশনা দেখুন।</p>
+<div class="card" style="background:#f5f5f5;margin:14px 0"><strong>আজকের কার্যক্রম</strong><p class="muted">আপনার নমুনা টাস্কের অগ্রগতি এখানে দেখানো হবে।</p><div id="dailyTaskSummary" class="amount">০টি সম্পন্ন</div></div>
+<button class="btn" type="button" onclick="document.getElementById('tasksSection').scrollIntoView({behavior:'smooth'})">টাস্ক দেখুন</button>
+</section>
+<section id="teamSection" class="card hidden">
+<div class="eyebrow" style="color:#e50914">COMMUNITY</div><h2>কমিউনিটি</h2>
+<p class="muted">TaskTaka ব্যবহারকারীদের জন্য তথ্য ও সহায়তার জায়গা।</p>
+<div class="card" style="background:#f5f5f5"><strong>কমিউনিটি আপডেট</strong><p class="muted">নতুন আপডেট ও ব্যবহার নির্দেশনা এখানে প্রকাশ করা হবে।</p></div>
+</section>
+<section id="profileSection" class="card hidden">
+<div class="eyebrow" style="color:#e50914">PROFILE</div><h2>আমার অ্যাকাউন্ট</h2>
+<p id="profileName" class="muted">আপনার অ্যাকাউন্টের তথ্য</p>
+<div class="actions"><button class="btn secondary" type="button" onclick="document.getElementById('logoutBtn').click()">লগআউট</button></div>
 </section>
 <section id="homeSection" class="hero"><div class="eyebrow">ছোট কাজ • পরিষ্কার হিসাব</div><h1>কাজ সম্পন্ন করুন, অগ্রগতি দেখুন</h1><p>TaskTaka-এর নমুনা ড্যাশবোর্ড। এখানে দেখানো টাস্ক, পয়েন্ট ও উত্তোলনের অনুরোধ পরীক্ষামূলক—কোনো বাস্তব টাকা বা পেমেন্ট নেই।</p></section>
 <section class="grid">
@@ -176,7 +248,7 @@ body.light .btn.secondary{background:#eaf0f7;color:#20354d;border-color:#d3dfeb}
 <section class="card" style="margin-top:18px"><h2>আমার টাস্কের অবস্থা</h2><div id="submissionList" class="notice">লোড হচ্ছে…</div></section>
 <section class="card" style="margin-top:18px"><h2>উত্তোলন</h2><p class="muted">বাস্তব ব্যালেন্স ও উত্তোলন এখনো চালু নয়। যাচাইকৃত সার্ভার এবং অনুমোদিত পেমেন্ট ব্যবস্থা তৈরি না হওয়া পর্যন্ত কোনো টাকা পাঠানো হবে না।</p><button class="btn secondary" disabled>উত্তোলন বন্ধ</button></section>
 </section>
-</main><nav class="bottom-nav hidden" id="bottomNav" aria-label="প্রধান নেভিগেশন"><button class="active" data-target="homeSection"><span>⌂</span>হোম</button><button data-target="tasksSection"><span>✓</span>টাস্ক</button><button data-target="shopSection"><span>▣</span>শপ</button><button data-target="farmsSection"><span>♧</span>ফার্ম</button></nav><div class="toast" id="toast"></div>
+</main><nav class="bottom-nav hidden" id="bottomNav" aria-label="প্রধান নেভিগেশন"><button class="active" data-target="homeSection"><span>⌂</span>হোম</button><button data-target="ordersSection"><span>▤</span>অর্ডার</button><button data-target="dailySection"><span>▦</span>দৈনিক</button><button data-target="teamSection"><span>♧</span>টিম</button><button data-target="profileSection"><span>☻</span>আমার</button></nav><div class="toast" id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -395,6 +467,7 @@ async function loadMyShopOrders(){
  if(!currentUser)return;
  const snap=await getDocs(query(collection(db,"shopOrders"),where("uid","==",currentUser.uid)));
  const rows=snap.docs.map(d=>d.data());
+ if($("myOrderCount"))$("myOrderCount").textContent=bn(rows.length);
  $("myShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)">
  <strong>${escapeHtml(o.productName)}</strong> — ${bn(Number(o.demoCoinPrice)||0)} Demo Coins<br>
  <span class="muted">অবস্থা: ${o.status==="pending"?"অপেক্ষমাণ":o.status==="approved"?"অনুমোদিত":"বাতিল"} · কোনো পেমেন্ট হয়নি</span>
@@ -576,6 +649,7 @@ onAuthStateChanged(auth,async user=>{
  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
  $("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");
  $("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");
+ $("profileName").textContent=(user.displayName||"ব্যবহারকারী")+" · "+(user.email||"");
  try{await ensureUserProfile(user);}catch(e){toast("প্রোফাইল তথ্য আপডেট হয়নি: "+friendlyError(e));}
  renderFarms();
  const jobs=[loadSubmissions,loadFarmBookings,loadGoatFarmDemo,loadShopProducts,loadMyShopOrders];
