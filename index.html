@@ -44,7 +44,29 @@ input[type=file]{padding:12px;font-size:14px}
 label{font-size:13px;color:#c5d1df;font-weight:650}
 .notice{font-size:12px;color:#aab9ca;line-height:1.65;margin-top:15px}
 .toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e6fff5;color:#092319;padding:12px 18px;border-radius:14px;display:none;box-shadow:0 8px 30px #0008;max-width:90%;z-index:30}
-.auth{max-width:510px;margin:5vh auto 30px}
+.auth{max-width:480px;margin:5vh auto 30px;padding:clamp(22px,5vw,34px);border:1px solid #ffffff18;background:linear-gradient(155deg,#14253b,#0d192b);box-shadow:0 24px 70px #0007;border-radius:28px}
+.auth h2{font-size:clamp(25px,5vw,32px);letter-spacing:-.6px;margin-bottom:8px}
+.auth>p.muted{line-height:1.65;margin-bottom:22px}
+.auth .tabs{background:#091526;padding:5px;border-radius:15px;gap:5px}
+.auth .tabs button{margin:0;border-radius:11px}
+.auth .tabs .btn.secondary{background:transparent;border-color:transparent;color:#aebdd0}
+.auth label{display:block;margin:5px 0}
+.auth input{padding:15px 16px;border-radius:14px}
+.auth #submitAuth{width:100%;margin:12px 0 8px;padding:15px}
+.auth #googleBtn,.auth #resetBtn{width:100%;margin:6px 0;padding:13px}
+.auth #authError{background:#ff5e5e12;border:1px solid #ff777733;border-radius:12px;padding:0 12px}
+.auth #authError:not(:empty){padding:12px;margin-top:12px}
+.auth .notice{border-top:1px solid #ffffff14;padding-top:13px}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.auth-brand .logo{width:50px;height:50px;font-size:20px}
+.auth-brand strong{font-size:23px;letter-spacing:-.5px}
+.auth-brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.password-wrap{position:relative}
+.password-wrap input{padding-right:64px}
+.password-toggle{position:absolute;right:9px;top:16px;border:1px solid #344861;background:#172941;color:#dce9f8;border-radius:10px;padding:7px 10px;font-size:12px;cursor:pointer}
+body.light .auth{background:#fff;border-color:#dce5ef;box-shadow:0 20px 55px #20354d18}
+body.light .auth .tabs{background:#edf3f8}
+body.light .password-toggle{background:#edf3f8;color:#20354d;border-color:#d3dfeb}
 .auth h2{margin-top:0}
 .auth .btn{width:100%;margin:5px 0}
 .tabs{display:flex;gap:8px;margin-bottom:15px}
@@ -89,12 +111,12 @@ body.light .btn.secondary{background:#eaf0f7;color:#20354d;border-color:#d3dfeb}
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
 <section id="authView" class="card auth">
-<h2>TaskTaka অ্যাকাউন্ট</h2><p class="muted">ইমেইল দিয়ে অ্যাকাউন্ট খুলুন অথবা Google দিয়ে প্রবেশ করুন।</p>
+<div class="auth-brand"><div class="logo">T</div><div><strong>TaskTaka</strong><small>আপনার কাজের ড্যাশবোর্ড</small></div></div><h2>স্বাগতম</h2><p class="muted">আপনার অ্যাকাউন্টে প্রবেশ করুন অথবা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
 <div class="tabs"><button class="btn" id="loginTab">লগইন</button><button class="btn secondary" id="signupTab">রেজিস্ট্রেশন</button></div>
 <form id="authForm">
 <div id="nameWrap" class="hidden"><label for="fullName">আপনার নাম</label><input id="fullName" autocomplete="name" placeholder="পূর্ণ নাম"></div>
 <label for="email">ইমেইল</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
-<label for="password">পাসওয়ার্ড</label><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="কমপক্ষে ৬ অক্ষর">
+<label for="password">পাসওয়ার্ড</label><div class="password-wrap"><input id="password" type="password" minlength="6" autocomplete="current-password" required placeholder="কমপক্ষে ৬ অক্ষর"><button class="password-toggle" id="passwordToggle" type="button">দেখুন</button></div>
 <button class="btn" id="submitAuth" type="submit">লগইন</button>
 </form>
 <button class="btn secondary" id="googleBtn" type="button">Google দিয়ে চালিয়ে যান</button>
@@ -170,6 +192,7 @@ function friendlyError(e){const m={"auth/email-already-in-use":"এই ইমে
 function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2800);}
 function setMode(next){mode=next;$("nameWrap").classList.toggle("hidden",mode!=="signup");$("submitAuth").textContent=mode==="signup"?"অ্যাকাউন্ট তৈরি করুন":"লগইন";$("loginTab").className=mode==="login"?"btn":"btn secondary";$("signupTab").className=mode==="signup"?"btn":"btn secondary";$("password").autocomplete=mode==="signup"?"new-password":"current-password";setError();}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
+$("passwordToggle").onclick=()=>{const p=$("password"),show=p.type==="password";p.type=show?"text":"password";$("passwordToggle").textContent=show?"লুকান":"দেখুন";};
 async function ensureUserProfile(user,displayName=""){
  const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
  if(!snap.exists()){await setDoc(ref,{uid:user.uid,displayName:displayName||user.displayName||"",email:user.email||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}
@@ -542,5 +565,22 @@ document.querySelectorAll(".taskBtn").forEach(b=>b.onclick=async()=>{
   toast(e.code==="permission-denied"?"Firestore Rules আপডেট/Publish হয়েছে কি না দেখুন।":friendlyError(e));
  }
 });
-onAuthStateChanged(auth,async user=>{currentUser=user;if(user){try{await ensureUserProfile(user);$("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");$("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");$("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("bottomNav").classList.remove("hidden");await loadSubmissions();renderFarms();await loadFarmBookings();await loadGoatFarmDemo();await loadShopProducts();await loadMyShopOrders();}catch(e){$("authView").classList.remove("hidden");$("appView").classList.add("hidden");setError("প্রোফাইল সংরক্ষণ হয়নি: "+friendlyError(e));}}else{$("adminToggle").classList.add("hidden");$("adminPanel").classList.add("hidden");$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("bottomNav").classList.add("hidden");}});
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){
+  $("adminToggle").classList.add("hidden");$("adminPanel").classList.add("hidden");
+  $("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("bottomNav").classList.add("hidden");
+  return;
+ }
+ // Show the signed-in app immediately; optional data panels must not send a valid login back to the login screen.
+ $("authView").classList.add("hidden");$("appView").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
+ $("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");
+ $("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");
+ try{await ensureUserProfile(user);}catch(e){toast("প্রোফাইল তথ্য আপডেট হয়নি: "+friendlyError(e));}
+ renderFarms();
+ const jobs=[loadSubmissions,loadFarmBookings,loadGoatFarmDemo,loadShopProducts,loadMyShopOrders];
+ const results=await Promise.allSettled(jobs.map(fn=>fn()));
+ const failed=results.find(x=>x.status==="rejected");
+ if(failed)toast("কিছু তথ্য লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।");
+});
 </script></body></html>
