@@ -209,16 +209,11 @@ async function uploadProductImage(file){
   reader.readAsDataURL(file);
  });
  const image=new Image();
- image.src=originalData;
- try{
-  if(typeof image.decode==="function") await image.decode();
-  else await new Promise((resolve,reject)=>{
-   image.onload=resolve;
-   image.onerror=()=>reject(new Error("ছবির ফরম্যাটটি সমর্থিত নয়। Gallery থেকে JPG বা PNG ছবি নির্বাচন করুন।"));
-  });
- }catch(e){
-  throw new Error("ছবিটি খোলা যাচ্ছে না। Gallery থেকে JPG বা PNG ছবি নির্বাচন করে চেষ্টা করুন।");
- }
+ await new Promise((resolve,reject)=>{
+  image.onload=()=>resolve();
+  image.onerror=()=>reject(new Error("ছবিটি ব্রাউজারে খোলা যাচ্ছে না। JPG বা PNG ছবি দিয়ে চেষ্টা করুন।"));
+  image.src=originalData;
+ });
  if(!image.naturalWidth||!image.naturalHeight)throw new Error("ছবির মাপ পড়া যাচ্ছে না। অন্য ছবি নির্বাচন করুন।");
  const canvas=document.createElement("canvas");
  let scale=Math.min(1,1000/Math.max(image.naturalWidth,image.naturalHeight));
