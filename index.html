@@ -538,9 +538,15 @@ function renderShopProducts(){
 $("shopSearch")?.addEventListener("input",renderShopProducts);
 async function loadShopProducts(){
  if(!currentUser)return;
- const snap=await getDocs(collection(db,"shopProducts"));
- cachedShopProducts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);
- renderShopProducts();
+ $("shopProducts").textContent="পণ্য লোড হচ্ছে…";
+ try{
+  const snap=await getDocs(collection(db,"shopProducts"));
+  cachedShopProducts=snap.docs.map(d=>({id:d.id,...d.data()})).filter(p=>p.active!==false);
+  renderShopProducts();
+ }catch(e){
+  $("shopProducts").textContent="পণ্য লোড করা যায়নি: "+friendlyError(e);
+  throw e;
+ }
 }
 async function requestDemoOrder(productId){
  try{
@@ -716,7 +722,17 @@ async function loadAdminSubmissions(){
  $("adminSubmissions").innerHTML=rows.length?rows.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${x.title}</strong><br><span class="muted">ব্যবহারকারী: ${escapeHtml(codes[x.uid]||"TK-অজানা")}</span><br><span class="muted">স্ট্যাটাস: ${x.status==="pending"?"পর্যালোচনাধীন":x.status==="approved"?"অনুমোদিত":"বাতিল"}</span>${x.status==="pending"?`<div class="actions"><button class="btn" data-review="approved" data-id="${x.id}">অনুমোদন</button><button class="btn secondary" data-review="rejected" data-id="${x.id}">বাতিল</button></div>`:""}</div>`).join(""):"এখনো কোনো টাস্ক জমা পড়েনি।";
  $("adminSubmissions").querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await reviewSubmission(b.dataset.id,b.dataset.review);}catch(e){b.disabled=false;toast(friendlyError(e));}});
 }
-$("adminToggle").onclick=()=>{ $("adminPanel").classList.toggle("hidden"); if(!$("adminPanel").classList.contains("hidden"))loadAdminSubmissions().catch(e=>toast(friendlyError(e))); };
+$("adminToggle").onclick=()=>{
+ $("adminPanel").classList.toggle("hidden");
+ if(!$("adminPanel").classList.contains("hidden")){
+  loadAdminSubmissions().catch(e=>{$("adminSubmissions").textContent="টাস্ক লোড হয়নি: "+friendlyError(e);});
+  loadAdminProducts().catch(e=>{$("adminProducts").textContent="পণ্য লোড হয়নি: "+friendlyError(e);});
+  loadAdminShopOrders().catch(e=>{$("adminShopOrders").textContent="অর্ডার লোড হয়নি: "+friendlyError(e);});
+  loadAdminFarmBookings().catch(e=>{$("adminFarmBookings").textContent="বুকিং লোড হয়নি: "+friendlyError(e);});
+  loadAdminWithdrawals().catch(e=>{$("adminWithdrawals").textContent="অনুরোধ লোড হয়নি: "+friendlyError(e);});
+  loadAdminUsers().catch(e=>{$("adminUsers").textContent="ব্যবহারকারী লোড হয়নি: "+friendlyError(e);});
+ }
+};
 $("refreshAdmin").onclick=()=>loadAdminSubmissions().catch(e=>toast(friendlyError(e)));
 async function loadSubmissions(){
  if(!currentUser)return;
@@ -772,7 +788,7 @@ function setupSeparatePages(){
   });
   window.scrollTo({top:0,behavior:"instant"});
   if(page==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
-  if(page==="menu"){loadShopProducts().catch(()=>{});renderFarms();}
+  if(page==="menu"){loadShopProducts().catch(e=>{$("shopProducts").textContent="পণ্য লোড হয়নি: "+friendlyError(e);});renderFarms();}
   if(page==="profile"){getUsername(currentUser.uid).then(code=>{$("profileName").textContent=(currentUser?.displayName||"ব্যবহারকারী")+" · "+code+" · "+(currentUser?.email||"");}).catch(()=>{});}
  }
  document.querySelectorAll("#bottomNav [data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
