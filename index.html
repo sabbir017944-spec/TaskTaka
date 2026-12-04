@@ -717,6 +717,8 @@ function setupSeparatePages(){
  showPage("home");
 }
 
+setupSeparatePages();
+
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(!user){
