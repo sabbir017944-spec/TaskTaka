@@ -14,16 +14,29 @@ service cloud.firestore {
 
       allow create: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.keys().hasOnly(['uid','displayName','email','createdAt','updatedAt'])
+        && request.resource.data.keys().hasOnly(['uid','username','displayName','email','createdAt','updatedAt'])
         && request.resource.data.uid == userId
         && request.resource.data.email == request.auth.token.email;
 
       allow update: if request.auth != null
         && request.auth.uid == userId
         && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['displayName','updatedAt']);
+          .hasOnly(['displayName','username','updatedAt']);
 
       allow delete: if false;
+    }
+
+    // Short public support codes. Users can reserve their own unique TK-###### code.
+    match /usernames/{username} {
+      allow get: if request.auth != null;
+      allow list: if false;
+      allow create: if request.auth != null
+        && username.matches('TK-[0-9]{6}')
+        && request.resource.data.keys().hasOnly(['uid','createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(database)/documents/usernames/$(username));
+      allow update, delete: if false;
     }
 
     // Task submissions are immutable from the user's side.
