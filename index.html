@@ -169,6 +169,10 @@ body.light{background:#fff;color:#111}
 .bottom-nav{width:100%;max-width:760px}
 .bottom-nav button{min-width:0;font-size:10px;padding-left:1px;padding-right:1px}
 .bottom-nav button span{font-size:21px}
+
+.page-container{width:100%;min-width:0}
+.page-container[aria-hidden="true"]{display:none!important}
+.page-container[aria-hidden="false"]{display:block!important}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
@@ -652,38 +656,67 @@ document.querySelectorAll(".taskBtn").forEach(b=>b.onclick=async()=>{
 
 function setupSeparatePages(){
  const appView=$("appView");
- const homeStats=appView.querySelector(":scope > .grid");
- const homeTasks=appView.querySelector(":scope > .tasks");
- const homeInfo=appView.querySelector("#taskMessage")?.closest(".card");
- const pageMap={
-  home:[$("homeSection"),homeStats,homeInfo,$("tasksSection"),homeTasks],
-  menu:[$("shopSection"),$("farmsSection")],
-  orders:[$("ordersSection")],
-  daily:[$("dailySection")],
-  team:[$("teamSection")],
-  profile:[$("profileSection")]
+ const userline=appView.querySelector(":scope > .userline");
+ const pageGroups={
+  home:["homeSection","homeStats","homeInfo","tasksSection","homeTasks","homeSubmissions","homeWithdrawals"],
+  menu:["shopSection","farmsSection"],
+  orders:["ordersSection"],
+  daily:["dailySection"],
+  team:["teamSection"],
+  profile:["profileSection"]
  };
- Object.entries(pageMap).forEach(([page,nodes])=>nodes.forEach(node=>{
-  if(node){node.dataset.pageView=page;if(page==="homeStats")node.id="homeStats";if(page==="homeTasks")node.id="homeTasks";}
- }));
+ const nodes={
+  homeSection:$("homeSection"),
+  homeStats:appView.querySelector(":scope > .grid"),
+  homeInfo:$("taskMessage")?.closest(".card"),
+  tasksSection:$("tasksSection"),
+  homeTasks:appView.querySelector(":scope > .tasks"),
+  homeSubmissions:$("submissionList")?.closest(".card"),
+  homeWithdrawals:$("submissionList")?.closest(".card")?.nextElementSibling,
+  shopSection:$("shopSection"),
+  farmsSection:$("farmsSection"),
+  ordersSection:$("ordersSection"),
+  dailySection:$("dailySection"),
+  teamSection:$("teamSection"),
+  profileSection:$("profileSection")
+ };
+ // Build actual page containers and move existing sections into them.
+ appView.querySelectorAll(":scope > .page-container").forEach(n=>n.remove());
+ const anchor=userline?.nextSibling||null;
+ const pages={};
+ Object.entries(pageGroups).forEach(([page,keys])=>{
+  const container=document.createElement("div");
+  container.className="page-container";
+  container.dataset.page=page;
+  container.style.display="none";
+  pages[page]=container;
+  keys.forEach(key=>{
+   const node=nodes[key];
+   if(node && !container.contains(node)) container.appendChild(node);
+  });
+  appView.insertBefore(container,anchor);
+ });
  function showPage(page){
-  const valid=pageMap[page]?page:"home";
-  appView.querySelectorAll("[data-page-view]").forEach(node=>{
-   node.classList.toggle("page-active",node.dataset.pageView===valid);
+  const valid=pages[page]?page:"home";
+  Object.entries(pages).forEach(([name,container])=>{
+   container.style.display=name===valid?"block":"none";
+   container.setAttribute("aria-hidden",name===valid?"false":"true");
   });
   document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
-   button.classList.toggle("active",button.dataset.page===valid);
+   const active=button.dataset.page===valid;
+   button.classList.toggle("active",active);
+   button.setAttribute("aria-current",active?"page":"false");
   });
-  window.scrollTo({top:0,behavior:"instant"});
+  window.scrollTo(0,0);
   if(valid==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
  }
  document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
-  button.addEventListener("click",()=>showPage(button.dataset.page));
+  button.onclick=()=>showPage(button.dataset.page);
  });
  window.taskTakaShowPage=showPage;
  showPage("home");
 }
-setupSeparatePages();
+
 onAuthStateChanged(auth,async user=>{
  currentUser=user;
  if(!user){
