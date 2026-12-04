@@ -173,7 +173,7 @@ body.light{background:#fff;color:#111}
 .page-container{width:100%;min-width:0}
 .page-container[aria-hidden="true"]{display:none!important}
 .page-container[aria-hidden="false"]{display:block!important}
-</style></head>
+.page-part-hidden{display:none!important}\n</style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
 <section id="authView" class="card auth">
@@ -656,10 +656,9 @@ document.querySelectorAll(".taskBtn").forEach(b=>b.onclick=async()=>{
 
 function setupSeparatePages(){
  const appView=$("appView");
- const userline=appView.querySelector(":scope > .userline");
- const pageGroups={
-  home:["homeSection","homeStats","homeInfo","tasksSection","homeTasks","homeSubmissions","homeWithdrawals"],
-  menu:["shopSection","farmsSection"],
+ const groups={
+  home:["homeSection","homeStats"],
+  menu:["tasksSection","homeTasks","homeInfo","homeSubmissions","homeWithdrawals","shopSection","farmsSection"],
   orders:["ordersSection"],
   daily:["dailySection"],
   team:["teamSection"],
@@ -668,9 +667,9 @@ function setupSeparatePages(){
  const nodes={
   homeSection:$("homeSection"),
   homeStats:appView.querySelector(":scope > .grid"),
-  homeInfo:$("taskMessage")?.closest(".card"),
   tasksSection:$("tasksSection"),
   homeTasks:appView.querySelector(":scope > .tasks"),
+  homeInfo:$("taskMessage")?.closest(".card"),
   homeSubmissions:$("submissionList")?.closest(".card"),
   homeWithdrawals:$("submissionList")?.closest(".card")?.nextElementSibling,
   shopSection:$("shopSection"),
@@ -680,35 +679,20 @@ function setupSeparatePages(){
   teamSection:$("teamSection"),
   profileSection:$("profileSection")
  };
- // Build actual page containers and move existing sections into them.
- appView.querySelectorAll(":scope > .page-container").forEach(n=>n.remove());
- const anchor=userline?.nextSibling||null;
- const pages={};
- Object.entries(pageGroups).forEach(([page,keys])=>{
-  const container=document.createElement("div");
-  container.className="page-container";
-  container.dataset.page=page;
-  container.style.display="none";
-  pages[page]=container;
-  keys.forEach(key=>{
-   const node=nodes[key];
-   if(node && !container.contains(node)) container.appendChild(node);
-  });
-  appView.insertBefore(container,anchor);
- });
+ const allNodes=[...new Set(Object.values(nodes).filter(Boolean))];
+ allNodes.forEach(node=>node.classList.add("page-part"));
  function showPage(page){
-  const valid=pages[page]?page:"home";
-  Object.entries(pages).forEach(([name,container])=>{
-   container.style.display=name===valid?"block":"none";
-   container.setAttribute("aria-hidden",name===valid?"false":"true");
-  });
+  const active=groups[page]?page:"home";
+  const visible=new Set(groups[active].map(key=>nodes[key]).filter(Boolean));
+  allNodes.forEach(node=>node.classList.toggle("page-part-hidden",!visible.has(node)));
   document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
-   const active=button.dataset.page===valid;
-   button.classList.toggle("active",active);
-   button.setAttribute("aria-current",active?"page":"false");
+   const selected=button.dataset.page===active;
+   button.classList.toggle("active",selected);
+   button.setAttribute("aria-current",selected?"page":"false");
   });
-  window.scrollTo(0,0);
-  if(valid==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
+  window.scrollTo({top:0,behavior:"instant"});
+  if(active==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
+  if(active==="menu"){loadShopProducts().catch(()=>{});renderFarms();}
  }
  document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
   button.onclick=()=>showPage(button.dataset.page);
