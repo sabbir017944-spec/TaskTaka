@@ -323,7 +323,7 @@ label{color:#53647b}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs, updateDoc } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, collection, query, where, getDocs, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyAWt_wIKzS0lzIh1yyJYWTzEXfwhLHTgMs",authDomain:"tasktaka-7b286.firebaseapp.com",projectId:"tasktaka-7b286",storageBucket:"tasktaka-7b286.firebasestorage.app",messagingSenderId:"777114171241",appId:"1:777114171241:web:31651293338d62a399aff8",measurementId:"G-S4Q38GQ14X"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),googleProvider=new GoogleAuthProvider();
@@ -336,9 +336,30 @@ function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";set
 function setMode(next){mode=next;$("nameWrap").classList.toggle("hidden",mode!=="signup");$("submitAuth").textContent=mode==="signup"?"অ্যাকাউন্ট তৈরি করুন":"লগইন";$("loginTab").className=mode==="login"?"btn":"btn secondary";$("signupTab").className=mode==="signup"?"btn":"btn secondary";$("password").autocomplete=mode==="signup"?"new-password":"current-password";setError();}
 $("loginTab").onclick=()=>setMode("login");$("signupTab").onclick=()=>setMode("signup");
 $("passwordToggle").onclick=()=>{const p=$("password"),show=p.type==="password";p.type=show?"text":"password";$("passwordToggle").textContent=show?"লুকান":"দেখুন";};
+function makeUsername(){return "TK-"+String(Math.floor(100000+Math.random()*900000));}
 async function ensureUserProfile(user,displayName=""){
- const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
- if(!snap.exists()){await setDoc(ref,{uid:user.uid,displayName:displayName||user.displayName||"",email:user.email||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});}
+ const userRef=doc(db,"users",user.uid);
+ await runTransaction(db,async tx=>{
+  const snap=await tx.get(userRef);
+  const data=snap.exists()?snap.data():{};
+  if(data.username){
+   if(!snap.exists())tx.set(userRef,{uid:user.uid,displayName:displayName||user.displayName||"",email:user.email||"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+   return;
+  }
+  let chosen="";
+  for(let i=0;i<12;i++){
+   const candidate=makeUsername(),codeRef=doc(db,"usernames",candidate),codeSnap=await tx.get(codeRef);
+   if(!codeSnap.exists()){chosen=candidate;tx.set(codeRef,{uid:user.uid,createdAt:serverTimestamp()});break;}
+  }
+  if(!chosen)throw new Error("ইউজারনেম তৈরি করা যাচ্ছে না। আবার চেষ্টা করুন।");
+  tx.set(userRef,{uid:user.uid,username:chosen,displayName:displayName||user.displayName||data.displayName||"",email:user.email||data.email||"",createdAt:data.createdAt||serverTimestamp(),updatedAt:serverTimestamp()},{merge:true});
+ });
+ const latest=await getDoc(userRef);
+ return latest.data()?.username||"";
+}
+async function getUsername(uid){
+ const snap=await getDoc(doc(db,"users",uid));
+ return snap.exists()&&snap.data().username?snap.data().username:"TK-অজানা";
 }
 $("authForm").addEventListener("submit",async e=>{e.preventDefault();setError();$("submitAuth").disabled=true;
  try{const email=$("email").value.trim(),password=$("password").value;
@@ -683,7 +704,8 @@ async function loadAdminSubmissions(){
  await loadAdminFarmBookings();await loadAdminWithdrawals();await loadAdminProducts();await loadAdminShopOrders();
  const snap=await getDocs(collection(db,"taskSubmissions"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
- $("adminSubmissions").innerHTML=rows.length?rows.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${x.title}</strong><br><span class="muted">ব্যবহারকারী: ${x.uid}</span><br><span class="muted">স্ট্যাটাস: ${x.status==="pending"?"পর্যালোচনাধীন":x.status==="approved"?"অনুমোদিত":"বাতিল"}</span>${x.status==="pending"?`<div class="actions"><button class="btn" data-review="approved" data-id="${x.id}">অনুমোদন</button><button class="btn secondary" data-review="rejected" data-id="${x.id}">বাতিল</button></div>`:""}</div>`).join(""):"এখনো কোনো টাস্ক জমা পড়েনি।";
+ const codes={};await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{codes[uid]=await getUsername(uid);}));
+ $("adminSubmissions").innerHTML=rows.length?rows.map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><strong>${x.title}</strong><br><span class="muted">ব্যবহারকারী: ${escapeHtml(codes[x.uid]||"TK-অজানা")}</span><br><span class="muted">স্ট্যাটাস: ${x.status==="pending"?"পর্যালোচনাধীন":x.status==="approved"?"অনুমোদিত":"বাতিল"}</span>${x.status==="pending"?`<div class="actions"><button class="btn" data-review="approved" data-id="${x.id}">অনুমোদন</button><button class="btn secondary" data-review="rejected" data-id="${x.id}">বাতিল</button></div>`:""}</div>`).join(""):"এখনো কোনো টাস্ক জমা পড়েনি।";
  $("adminSubmissions").querySelectorAll("[data-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await reviewSubmission(b.dataset.id,b.dataset.review);}catch(e){b.disabled=false;toast(friendlyError(e));}});
 }
 $("adminToggle").onclick=()=>{ $("adminPanel").classList.toggle("hidden"); if(!$("adminPanel").classList.contains("hidden"))loadAdminSubmissions().catch(e=>toast(friendlyError(e))); };
@@ -743,7 +765,7 @@ function setupSeparatePages(){
   window.scrollTo({top:0,behavior:"instant"});
   if(page==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
   if(page==="menu"){loadShopProducts().catch(()=>{});renderFarms();}
-  if(page==="profile"){try{$("profileName").textContent=(currentUser?.displayName||"ব্যবহারকারী")+" · "+(currentUser?.email||"");}catch(e){}}
+  if(page==="profile"){getUsername(currentUser.uid).then(code=>{$("profileName").textContent=(currentUser?.displayName||"ব্যবহারকারী")+" · "+code+" · "+(currentUser?.email||"");}).catch(()=>{});}
  }
  document.querySelectorAll("#bottomNav [data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
  window.taskTakaShowPage=showPage;
@@ -764,7 +786,7 @@ onAuthStateChanged(auth,async user=>{
  $("adminToggle").classList.toggle("hidden",user.uid!==ADMIN_UID);$("adminPanel").classList.add("hidden");
  $("welcome").textContent="স্বাগতম, "+(user.displayName||user.email||"ব্যবহারকারী");
  $("profileName").textContent=(user.displayName||"ব্যবহারকারী")+" · "+(user.email||"");
- try{await ensureUserProfile(user);}catch(e){toast("প্রোফাইল তথ্য আপডেট হয়নি: "+friendlyError(e));}
+ try{const username=await ensureUserProfile(user);$("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী")+" · "+username;$("profileName").textContent=(user.displayName||"ব্যবহারকারী")+" · "+username+" · "+(user.email||"");}catch(e){toast("প্রোফাইল তথ্য আপডেট হয়নি: "+friendlyError(e));}
  renderFarms();
  const jobs=[loadSubmissions,loadFarmBookings,loadGoatFarmDemo,loadShopProducts,loadMyShopOrders];
  const results=await Promise.allSettled(jobs.map(fn=>fn()));
