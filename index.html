@@ -487,15 +487,18 @@ async function uploadProductImage(file){
   // decoding the Android gallery File a second time during submission.
   const preview=$("productImagePreview")?.querySelector("img");
   if(preview){
-   try{
-    if(typeof preview.decode==="function")await preview.decode();
-    else if(!preview.complete)await new Promise((resolve,reject)=>{
-     preview.onload=resolve;preview.onerror=()=>reject(new Error("Preview ছবিটি প্রস্তুত হয়নি।"));
+   // The preview is already decoded by the browser on Android. Reuse it
+   // directly; calling decode() again can reject on some gallery image URLs.
+   if(preview.complete&&preview.naturalWidth>0&&preview.naturalHeight>0){
+    source=preview;sourceWidth=preview.naturalWidth;sourceHeight=preview.naturalHeight;
+   }else{
+    await new Promise((resolve,reject)=>{
+     const done=()=>preview.naturalWidth>0?resolve():reject(new Error("ছবির Preview তৈরি হয়নি। আবার ছবি নির্বাচন করুন।"));
+     preview.addEventListener("load",done,{once:true});
+     preview.addEventListener("error",()=>reject(new Error("ছবিটি পড়া যাচ্ছে না। অন্য JPG ছবি নির্বাচন করুন।")),{once:true});
     });
-    if(preview.naturalWidth>0&&preview.naturalHeight>0){
-     source=preview;sourceWidth=preview.naturalWidth;sourceHeight=preview.naturalHeight;
-    }
-   }catch(e){source=null;}
+    source=preview;sourceWidth=preview.naturalWidth;sourceHeight=preview.naturalHeight;
+   }
   }
   if(!source&&"createImageBitmap" in window){
    try{source=await createImageBitmap(file);sourceWidth=source.width;sourceHeight=source.height;}
