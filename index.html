@@ -483,19 +483,30 @@ async function uploadProductImage(file){
  if(file.size>10*1024*1024)throw new Error("ছবির সাইজ ১০ MB-এর কম হতে হবে।");
  let source=null,sourceWidth=0,sourceHeight=0,objectUrl="";
  try{
-  // Android gallery providers sometimes expose a valid preview but fail HTMLImageElement decoding.
-  if("createImageBitmap" in window){
+  // Reuse the exact image element already shown in the preview. This avoids
+  // decoding the Android gallery File a second time during submission.
+  const preview=$("productImagePreview")?.querySelector("img");
+  if(preview){
    try{
-    source=await createImageBitmap(file);
-    sourceWidth=source.width;sourceHeight=source.height;
+    if(typeof preview.decode==="function")await preview.decode();
+    else if(!preview.complete)await new Promise((resolve,reject)=>{
+     preview.onload=resolve;preview.onerror=()=>reject(new Error("Preview ছবিটি প্রস্তুত হয়নি।"));
+    });
+    if(preview.naturalWidth>0&&preview.naturalHeight>0){
+     source=preview;sourceWidth=preview.naturalWidth;sourceHeight=preview.naturalHeight;
+    }
    }catch(e){source=null;}
+  }
+  if(!source&&"createImageBitmap" in window){
+   try{source=await createImageBitmap(file);sourceWidth=source.width;sourceHeight=source.height;}
+   catch(e){source=null;}
   }
   if(!source){
    objectUrl=URL.createObjectURL(file);
    source=await new Promise((resolve,reject)=>{
     const img=new Image();
     img.onload=()=>resolve(img);
-    img.onerror=()=>reject(new Error("ছবিটি পড়া যাচ্ছে না। গ্যালারি থেকে ছবিটি আবার নির্বাচন করুন অথবা JPG/PNG হিসেবে সেভ করে দিন।"));
+    img.onerror=()=>reject(new Error("ছবিটি ব্রাউজারে পড়া যাচ্ছে না। ছবিটি JPG বা PNG করে আবার নির্বাচন করুন।"));
     img.src=objectUrl;
    });
    sourceWidth=source.naturalWidth;sourceHeight=source.naturalHeight;
