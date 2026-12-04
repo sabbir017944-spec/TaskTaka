@@ -654,7 +654,7 @@ function setupSeparatePages(){
  const appView=$("appView");
  const homeStats=appView.querySelector(":scope > .grid");
  const homeTasks=appView.querySelector(":scope > .tasks");
- const homeInfo=appView.querySelector(":scope > .card:not(#adminPanel)");
+ const homeInfo=appView.querySelector("#taskMessage")?.closest(".card");
  const pageMap={
   home:[$("homeSection"),homeStats,homeInfo,$("tasksSection"),homeTasks],
   menu:[$("shopSection"),$("farmsSection")],
