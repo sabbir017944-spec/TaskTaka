@@ -250,17 +250,17 @@ label{color:#53647b}
 </section>
 <section id="appView" class="hidden">
 <div class="userline"><span id="welcome" class="muted"></span><button class="btn secondary hidden" id="adminToggle">অ্যাডমিন প্যানেল</button><button class="btn secondary" id="logoutBtn">লগআউট</button></div>
-<section id="adminPanel" class="card hidden" style="margin:16px 0"><div class="admin-heading"><div><div class="eyebrow" style="color:#15966b">CONTROL CENTER</div><h2>অ্যাডমিন কন্ট্রোল সেন্টার</h2><p class="muted">নতুন অনুরোধ দেখুন, কাজ শেষ চিহ্নিত করুন, তারপর রেকর্ড মুছুন।</p></div><button class="btn" id="refreshAdmin">↻ রিফ্রেশ</button></div><div class="admin-guide"><b>কাজের নিয়ম</b><span>অনুরোধ যাচাই → কাজ সম্পন্ন → প্রয়োজন হলে ডিলিট</span></div><div class="admin-stats"><div><small>মোট বুকিং রেকর্ড</small><b id="adminBookingCount">০</b></div><div><small>ব্যবস্থাপনা</small><b>সহজ</b></div></div><div id="adminSubmissions" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Shop Products — পণ্য যোগ</h3>
+<section id="adminPanel" class="card hidden" style="margin:16px 0"><div class="admin-heading"><div><div class="eyebrow" style="color:#15966b">CONTROL CENTER</div><h2>অ্যাডমিন কন্ট্রোল সেন্টার</h2><p class="muted">নতুন অনুরোধ দেখুন, কাজ শেষ চিহ্নিত করুন, তারপর রেকর্ড মুছুন।</p></div><button class="btn" id="refreshAdmin">↻ রিফ্রেশ</button></div><div class="admin-guide"><b>কাজের নিয়ম</b><span>অনুরোধ যাচাই → কাজ সম্পন্ন → প্রয়োজন হলে ডিলিট</span></div><div class="admin-stats"><div><small>মোট বুকিং রেকর্ড</small><b id="adminBookingCount">০</b></div><div><small>ব্যবস্থাপনা</small><b>সহজ</b></div></div><div id="adminSubmissions" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>পণ্য ব্যবস্থাপনা — নতুন পণ্য যোগ</h3>
 <div class="card" style="background:#0e1a2b;margin:10px 0">
 <label for="productName">পণ্যের নাম</label><input id="productName" placeholder="যেমন: টি-শার্ট">
 <label for="productImage">গ্যালারি থেকে পণ্যের ছবি</label><input id="productImage" type="file" accept="image/*"><div id="productImagePreview" class="notice">এখনো ছবি নির্বাচন করা হয়নি।</div>
-<label for="productPrice">দাম (Demo Coins)</label><input id="productPrice" type="number" min="1" step="1" placeholder="500">
-<label for="productCommission">কমিশন (Demo Coins — শুধু প্রদর্শনের জন্য)</label><input id="productCommission" type="number" min="0" step="1" placeholder="50">
+<label for="productPrice">পণ্যের দাম (BDT ৳)</label><input id="productPrice" type="number" min="1" step="1" placeholder="1200">
+<label for="productCommission">বিক্রয় কমিশন (BDT ৳)</label><input id="productCommission" type="number" min="0" step="1" placeholder="100">
 <label for="productDescription">বিবরণ</label><input id="productDescription" placeholder="পণ্যের বিবরণ">
 <div class="actions"><button class="btn" id="saveProductBtn">পণ্য যোগ করুন</button></div>
-<p class="notice">ফোনের গ্যালারি থেকে ছোট ছবি যোগ করা যাবে। কমিশন নগদ বা ব্যালেন্স হিসেবে দেওয়া হবে না।</p>
+<p class="notice">এখানে পণ্যের তালিকা ও অর্ডার হিসাব রাখা হবে। অনলাইন পেমেন্ট বা টাকা পাঠানোর ব্যবস্থা নেই; বিক্রয় ও কমিশনের চূড়ান্ত হিসাব দায়িত্বশীল ব্যবসা-পরিচালক যাচাই করবেন।</p>
 </div><div id="adminProducts" class="notice">পণ্য লোড হচ্ছে…</div>
-<h3>Shop Orders — অর্ডার</h3><div id="adminShopOrders" class="notice">লোড হচ্ছে…</div>
+<h3>গ্রাহকের অর্ডার ও কমিশন হিসাব</h3><div id="adminShopOrders" class="notice">লোড হচ্ছে…</div>
 <hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>Farm বুকিং</h3><div id="adminFarmBookings" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>ডেমো Withdrawal Requests</h3><div id="adminWithdrawals" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>ব্যবহারকারী তালিকা</h3><div id="adminUserCount" class="muted">লোড হচ্ছে…</div><div id="adminUsers" class="notice">লোড হচ্ছে…</div></section>
 <section id="farmsSection" class="card" style="margin:16px 0">
  <div class="section"><h2>All Farms</h2><span class="pill">ডেমো প্রকল্প</span></div>
@@ -277,8 +277,8 @@ label{color:#53647b}
  </div>
 </section>
 <section id="shopSection" class="card" style="margin:16px 0">
-<div class="section"><h2>Demo Coin Shop</h2><span class="pill">শুধু ডেমো</span></div>
-<p class="notice">পণ্যের দাম ও কমিশন Demo Coins-এ দেখানো হয়। এখানে কোনো টাকা জমা/পেমেন্ট হয় না, কয়েন কেনা বা নগদে রূপান্তর করা যায় না। অর্ডার কেবল পরীক্ষামূলক অনুরোধ।</p>
+<div class="section"><h2>পোশাকের দোকান</h2><span class="pill">BDT ৳</span></div>
+<p class="notice">পণ্যের আসল বিক্রয়মূল্য ও নির্ধারিত কমিশন বাংলাদেশি টাকায় দেখানো হবে। অর্ডার এখানে নথিভুক্ত হবে; পেমেন্ট ও কমিশন নিষ্পত্তি অ্যাপের বাইরে দায়িত্বশীল ব্যবসা-পরিচালক করবেন।</p>
 <div id="shopProducts" class="tasks">পণ্য লোড হচ্ছে…</div>
 <h3>আমার অর্ডার</h3><div class="notice">অর্ডারের তালিকা অর্ডার ট্যাবে দেখুন।</div>
 </section>
@@ -307,7 +307,7 @@ label{color:#53647b}
 <section class="grid">
 <div class="card stat"><small>পর্যালোচনাধীন টাস্ক</small><div class="amount" id="pendingCount">০</div><small>অ্যাডমিন যাচাই করবে</small></div>
 <div class="card stat"><small>অনুমোদিত টাস্ক</small><div class="amount" id="approvedCount">০</div><small>যাচাই সম্পন্ন</small></div>
-<div class="card stat"><small>ডেমো পয়েন্ট</small><div class="amount" id="approvedPoints">০</div><small>এগুলো টাকা নয়, উত্তোলনযোগ্য নয়</small></div>
+<div class="card stat"><small>মোট অর্ডার</small><div class="amount" id="approvedPoints">০</div><small>অর্ডারের সংখ্যা</small></div>
 <div class="card stat"><small>অ্যাকাউন্ট</small><div class="amount" style="font-size:19px">সুরক্ষিত</div><small>ব্যালেন্স ক্লায়েন্ট বদলাতে পারবে না</small></div>
 </section>
 <section class="card"><h2>টাস্ক যাচাই ব্যবস্থা</h2><p class="muted">টাস্ক জমা দিলে তা Firestore-এ Pending হিসেবে সংরক্ষিত হবে। অনুমোদনের আগে কোনো পয়েন্ট বা টাকা যোগ হবে না।</p><div id="taskMessage" class="notice" aria-live="polite"></div></section>
@@ -321,7 +321,7 @@ label{color:#53647b}
 <section class="card" style="margin-top:18px"><h2>আমার টাস্কের অবস্থা</h2><div id="submissionList" class="notice">লোড হচ্ছে…</div></section>
 <section class="card" style="margin-top:18px"><h2>উত্তোলন</h2><p class="muted">বাস্তব ব্যালেন্স ও উত্তোলন এখনো চালু নয়। যাচাইকৃত সার্ভার এবং অনুমোদিত পেমেন্ট ব্যবস্থা তৈরি না হওয়া পর্যন্ত কোনো টাকা পাঠানো হবে না।</p><button class="btn secondary" disabled>উত্তোলন বন্ধ</button></section>
 </section>
-</main><nav class="bottom-nav hidden" id="bottomNav" aria-label="প্রধান নেভিগেশন"><button class="active" data-page="home"><span>⌂</span>হোম</button><button data-page="menu"><span>▦</span>মেনু</button><button data-page="orders"><span>▤</span>অর্ডার</button><button data-page="daily"><span>▧</span>দৈনিক</button><button data-page="team"><span>♧</span>টিম</button><button data-page="profile"><span>☻</span>আমার</button></nav><div class="toast" id="toast"></div>
+</main><nav class="bottom-nav hidden" id="bottomNav" aria-label="প্রধান নেভিগেশন"><button class="active" data-page="home"><span>⌂</span>হোম</button><button data-page="menu"><span>▦</span>পণ্য</button><button data-page="orders"><span>▤</span>অর্ডার</button><button data-page="team"><span>♧</span>টিম</button><button data-page="profile"><span>☻</span>আমার</button></nav><div class="toast" id="toast"></div>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -551,10 +551,10 @@ async function requestDemoOrder(productId){
   const orderId=currentUser.uid+"_"+productId+"_"+Date.now();
   await setDoc(doc(db,"shopOrders",orderId),{
    uid:currentUser.uid,productId,productName:p.name,
-   demoCoinPrice:p.demoCoinPrice,demoCommission:p.demoCommission||0,
-   status:"pending",demoOnly:true,createdAt:serverTimestamp()
+   priceBDT:Number(p.priceBDT??p.demoCoinPrice)||0,commissionBDT:Number(p.commissionBDT??p.demoCommission)||0,
+   status:"pending",createdAt:serverTimestamp()
   });
-  toast("ডেমো অর্ডার অনুরোধ জমা হয়েছে। কোনো কয়েন কাটা বা টাকা নেওয়া হয়নি।");
+  toast("অর্ডার অনুরোধ জমা হয়েছে। পেমেন্টের জন্য বিক্রেতার সঙ্গে যোগাযোগ করতে হবে।");
   await loadMyShopOrders();
  }catch(e){toast(friendlyError(e));}
 }
@@ -564,29 +564,29 @@ async function loadMyShopOrders(){
  const rows=snap.docs.map(d=>d.data());
  if($("myOrderCount"))$("myOrderCount").textContent=bn(rows.length);
  $("myShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)">
- <strong>${escapeHtml(o.productName)}</strong> — ${bn(Number(o.demoCoinPrice)||0)} Demo Coins<br>
- <span class="muted">অবস্থা: ${o.status==="pending"?"অপেক্ষমাণ":o.status==="approved"?"অনুমোদিত":"বাতিল"} · কোনো পেমেন্ট হয়নি</span>
+ <strong>${escapeHtml(o.productName)}</strong> — ৳${bn(Number(o.priceBDT??o.demoCoinPrice)||0)}<br>
+ <span class="muted">অবস্থা: ${o.status==="pending"?"অপেক্ষমাণ":o.status==="approved"?"অনুমোদিত":"বাতিল"} · কমিশন: ৳${bn(Number(o.commissionBDT??o.demoCommission)||0)}</span>
  </div>`).join(""):"এখনো কোনো অর্ডার নেই।";
 }
 async function saveDemoProduct(){
  const name=$("productName").value.trim(),imageFile=$("productImage").files?.[0]||null;
- const demoCoinPrice=Number($("productPrice").value),demoCommission=Number($("productCommission").value||0);
+ const priceBDT=Number($("productPrice").value),commissionBDT=Number($("productCommission").value||0);
  const description=$("productDescription").value.trim();
- if(!name||!Number.isSafeInteger(demoCoinPrice)||demoCoinPrice<1||!Number.isSafeInteger(demoCommission)||demoCommission<0){toast("নাম, সঠিক Demo Coin দাম ও কমিশন লিখুন।");return;}
+ if(!name||!Number.isSafeInteger(priceBDT)||priceBDT<1||!Number.isSafeInteger(commissionBDT)||commissionBDT<0||commissionBDT>priceBDT){toast("পণ্যের সঠিক দাম ও কমিশন লিখুন। কমিশন পণ্যের দামের বেশি হতে পারবে না।");return;}
  const b=$("saveProductBtn");b.disabled=true;
  try{
   const id="p_"+Date.now();
   const imageUrl=imageFile?await uploadProductImage(imageFile):"";
-  await setDoc(doc(db,"shopProducts",id),{name,imageUrl:safeProductImage(imageUrl),description,demoCoinPrice,demoCommission,active:true,createdAt:serverTimestamp(),demoOnly:true});
+  await setDoc(doc(db,"shopProducts",id),{name,imageUrl:safeProductImage(imageUrl),description,priceBDT,commissionBDT,active:true,createdAt:serverTimestamp()});
   $("productName").value="";$("productImage").value="";$("productImagePreview").textContent="এখনো ছবি নির্বাচন করা হয়নি।";$("productPrice").value="";$("productCommission").value="";$("productDescription").value="";
-  toast("ডেমো পণ্য যোগ হয়েছে।");await loadShopProducts();await loadAdminProducts();
+  toast("পণ্য যোগ হয়েছে।");await loadShopProducts();await loadAdminProducts();
  }catch(e){toast(friendlyError(e));}finally{b.disabled=false;}
 }
 async function loadAdminProducts(){
  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
  const snap=await getDocs(collection(db,"shopProducts"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
- $("adminProducts").innerHTML=rows.length?rows.map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(p.name)}</strong> — ${bn(p.demoCoinPrice)} Demo Coins · কমিশন ${bn(p.demoCommission||0)}<br><span class="muted">${p.active?"সক্রিয়":"বন্ধ"}</span>
+ $("adminProducts").innerHTML=rows.length?rows.map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(p.name)}</strong> — ৳${bn(Number(p.priceBDT??p.demoCoinPrice)||0)} · কমিশন ৳${bn(Number(p.commissionBDT??p.demoCommission)||0)}<br><span class="muted">${p.active?"সক্রিয়":"বন্ধ"}</span>
  <div class="actions"><button class="btn secondary" data-product-toggle="${p.id}" data-active="${p.active?"true":"false"}">${p.active?"পণ্য বন্ধ":"পণ্য চালু"}</button></div></div>`).join(""):"কোনো পণ্য নেই।";
  $("adminProducts").querySelectorAll("[data-product-toggle]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"shopProducts",b.dataset.productToggle),{active:b.dataset.active!=="true"});await loadAdminProducts();await loadShopProducts();}catch(e){b.disabled=false;toast(friendlyError(e));}});
 }
@@ -595,10 +595,10 @@ async function loadAdminShopOrders(){
  const snap=await getDocs(collection(db,"shopOrders"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
  const codes={};await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{codes[uid]=await getUsername(uid);}));
- $("adminShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(o.productName)}</strong> — ${bn(o.demoCoinPrice)} Demo Coins<br><span class="muted">ইউজার: ${escapeHtml(codes[o.uid]||"TK-অজানা")} · ${o.status}</span>
+ $("adminShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(o.productName)}</strong> — ৳${bn(Number(o.priceBDT??o.demoCoinPrice)||0)}<br><span class="muted">ইউজার: ${escapeHtml(codes[o.uid]||"TK-অজানা")} · ${o.status} · কমিশন ৳${bn(Number(o.commissionBDT??o.demoCommission)||0)}</span>
  ${o.status==="pending"?`<div class="actions"><button class="btn" data-order-review="approved" data-id="${o.id}">Approve Demo</button><button class="btn secondary" data-order-review="rejected" data-id="${o.id}">Reject</button></div>`:""}
  </div>`).join(""):"কোনো অর্ডার নেই।";
- $("adminShopOrders").querySelectorAll("[data-order-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"shopOrders",b.dataset.id),{status:b.dataset.orderReview,reviewedAt:serverTimestamp()});await loadAdminShopOrders();toast("অর্ডারের ডেমো স্ট্যাটাস আপডেট হয়েছে।");}catch(e){b.disabled=false;toast(friendlyError(e));}});
+ $("adminShopOrders").querySelectorAll("[data-order-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"shopOrders",b.dataset.id),{status:b.dataset.orderReview,reviewedAt:serverTimestamp()});await loadAdminShopOrders();toast("অর্ডারের অবস্থা আপডেট হয়েছে।");}catch(e){b.disabled=false;toast(friendlyError(e));}});
 }
 $("saveProductBtn").onclick=saveDemoProduct;
 
@@ -755,9 +755,9 @@ function setupSeparatePages(){
   team:$("teamSection"), profile:$("profileSection")
  };
  const pages={
-  home:["hero","stats"],
-  menu:["taskInfo","tasksTitle","taskCards","submissions","withdrawal","shop","farms"],
-  orders:["orders"],daily:["daily"],team:["team"],profile:["profile"]
+  home:["hero","stats","shop"],
+  menu:["shop"],
+  orders:["orders"],team:["team"],profile:["profile"]
  };
  const parts=[...new Set(Object.values(nodes).filter(Boolean))];
  parts.forEach(el=>el.classList.add("page-part"));
