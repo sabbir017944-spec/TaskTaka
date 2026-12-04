@@ -479,43 +479,44 @@ $("productImage").addEventListener("change",()=>{
  }
 });
 async function uploadProductImage(file){
- if(!file)return "";
- if(!file.type.startsWith("image/"))throw new Error("শুধু ছবির ফাইল নির্বাচন করুন।");
- if(file.size>10*1024*1024)throw new Error("মূল ছবির সাইজ ১০ MB-এর কম হতে হবে।");
- // Read the selected gallery file directly; this is more reliable on Android browsers.
- const originalData=await new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("ফোন থেকে ছবিটি পড়া যাচ্ছে না। আবার ছবি নির্বাচন করুন।"));
-  reader.readAsDataURL(file);
- });
- const image=new Image();
- await new Promise((resolve,reject)=>{
-  image.onload=()=>resolve();
-  image.onerror=()=>reject(new Error("ছবিটি ব্রাউজারে খোলা যাচ্ছে না। JPG বা PNG ছবি দিয়ে চেষ্টা করুন।"));
-  image.src=originalData;
- });
- if(!image.naturalWidth||!image.naturalHeight)throw new Error("ছবির মাপ পড়া যাচ্ছে না। অন্য ছবি নির্বাচন করুন।");
- const canvas=document.createElement("canvas");
- let scale=Math.min(1,1000/Math.max(image.naturalWidth,image.naturalHeight));
- let blob=null;
- for(let attempt=0;attempt<10;attempt++){
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-  const ctx=canvas.getContext("2d");
-  if(!ctx)throw new Error("ছবি প্রস্তুত করার সুবিধা পাওয়া যাচ্ছে না।");
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
-  blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.7));
-  if(blob&&blob.size<=420*1024)break;
-  scale*=0.75;
+ if(!file)throw new Error("আগে গ্যালারি থেকে একটি ছবি নির্বাচন করুন।");
+ if(!file.type||!file.type.startsWith("image/"))throw new Error("নির্বাচিত ফাইলটি ছবি হিসেবে শনাক্ত হয়নি। JPG বা PNG ছবি দিন।");
+ if(file.size>10*1024*1024)throw new Error("ছবির সাইজ ১০ MB-এর কম হতে হবে।");
+ // Use a temporary Blob URL first; this avoids Android gallery FileReader failures.
+ const objectUrl=URL.createObjectURL(file);
+ try{
+  const image=await new Promise((resolve,reject)=>{
+   const img=new Image();
+   img.onload=()=>resolve(img);
+   img.onerror=()=>reject(new Error("এই ছবির ফরম্যাট ব্রাউজারে খোলা যাচ্ছে না। গ্যালারি থেকে JPG বা PNG ছবি নির্বাচন করুন।"));
+   img.src=objectUrl;
+  });
+  if(!image.naturalWidth||!image.naturalHeight)throw new Error("ছবির মাপ পড়া যাচ্ছে না। অন্য ছবি নির্বাচন করুন।");
+  const canvas=document.createElement("canvas");
+  let scale=Math.min(1,1000/Math.max(image.naturalWidth,image.naturalHeight));
+  let blob=null;
+  for(let attempt=0;attempt<12;attempt++){
+   canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+   canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+   const ctx=canvas.getContext("2d");
+   if(!ctx)throw new Error("ছবি প্রস্তুত করার সুবিধা পাওয়া যাচ্ছে না। Chrome আপডেট করে আবার চেষ্টা করুন।");
+   ctx.drawImage(image,0,0,canvas.width,canvas.height);
+   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",0.68));
+   if(blob&&blob.size<=400*1024)break;
+   scale*=0.72;
+  }
+  if(!blob||blob.size>400*1024)throw new Error("ছবিটি ছোট করা যাচ্ছে না। অন্য ছবি নির্বাচন করুন।");
+  const dataUrl=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=()=>reject(new Error("ছবি আপলোডের জন্য প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"));
+   reader.readAsDataURL(blob);
+  });
+  if(typeof dataUrl!=="string"||!dataUrl.startsWith("data:image/jpeg;base64,"))throw new Error("ছবিটি সঠিকভাবে প্রস্তুত হয়নি।");
+  return dataUrl;
+ }finally{
+  URL.revokeObjectURL(objectUrl);
  }
- if(!blob||blob.size>420*1024)throw new Error("ছবিটি ছোট করা যাচ্ছে না। অন্য ছবি চেষ্টা করুন।");
- return await new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>resolve(reader.result);
-  reader.onerror=()=>reject(new Error("ছবি প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।"));
-  reader.readAsDataURL(blob);
- });
 }
 function productCard(p){
  const img=safeProductImage(p.imageUrl);
