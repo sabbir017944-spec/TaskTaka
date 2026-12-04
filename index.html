@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><title>TaskTaka</title>
+<meta name="theme-color" content="#ffffff"><title>TaskTaka</title>
 <link rel="manifest" href="manifest.json">
 <style>
 :root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#f4f7fb;--muted:#9eacc0;--green:#39d6a0;--line:#263b55;--blue:#5d9cff;--shadow:0 16px 42px #0004}
@@ -173,7 +173,63 @@ body.light{background:#fff;color:#111}
 .page-container{width:100%;min-width:0}
 .page-container[aria-hidden="true"]{display:none!important}
 .page-container[aria-hidden="false"]{display:block!important}
-.page-part-hidden{display:none!important}\n</style></head>
+.page-part-hidden{display:none!important}\n
+/* TaskTaka light premium design system */
+:root{color-scheme:light;--bg:#f5f7fb;--panel:#fff;--panel2:#f8fafc;--text:#172033;--muted:#69778c;--line:#e4e9f1;--green:#15966b;--blue:#2563eb;--shadow:0 8px 26px rgba(25,42,70,.07)}
+html{background:#f5f7fb}
+body,body.light{background:linear-gradient(180deg,#f8fafc 0%,#f2f6fb 100%)!important;color:var(--text)!important;color-scheme:light}
+.wrap{max-width:900px;padding:0 16px 112px}
+.top{position:sticky;top:0;z-index:40;margin:0 -16px 18px;padding:13px 18px;background:rgba(255,255,255,.94);border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 2px 14px rgba(20,35,60,.04);backdrop-filter:blur(14px)}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.4px;color:#172033}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#18a978,#087c59);color:white;box-shadow:0 5px 12px #15966b25}
+.userline{gap:8px}
+#appView>.userline{padding:12px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+#appView>.userline #welcome{font-weight:700;color:#34445c}
+.card{background:#fff;color:var(--text);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+h1,h2,h3,h4{color:#172033;letter-spacing:-.35px}
+h2{font-size:22px}
+p{line-height:1.65}
+.muted,small,.notice{color:var(--muted)}
+.hero{border:0;border-radius:24px;background:radial-gradient(circle at 90% 10%,#d9f6eb 0,transparent 32%),linear-gradient(135deg,#fff 0%,#eefaf5 100%);color:#172033;padding:28px;margin:0 0 16px;min-height:220px;box-shadow:var(--shadow)}
+.hero .eyebrow{color:#12845f;font-weight:800;letter-spacing:1.6px}
+.hero h1{font-size:clamp(27px,6vw,38px);line-height:1.2;max-width:620px;margin:8px 0}
+.hero p{color:#607087;max-width:620px}
+.grid{gap:12px}
+.stat{min-height:128px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,#fff,#fbfdfc)}
+.stat small:first-child{font-weight:700;color:#617188}
+.amount{color:#13845f;font-size:29px;font-weight:850}
+.btn{background:linear-gradient(135deg,#159b70,#087e5b);color:#fff;border-radius:12px;box-shadow:0 5px 13px #15966b20;padding:12px 16px}
+.btn.secondary{background:#f2f6fa;color:#34445c;border:1px solid #dce5ef;box-shadow:none}
+input{background:#fff;color:#172033;border:1px solid #d6e0eb;border-radius:12px}
+input:focus{border-color:#159b70;box-shadow:0 0 0 3px #159b7018}
+label{color:#53647b}
+.tabs{gap:8px;flex-wrap:wrap}
+.tabs .btn{flex:1}
+#shopSection,#farmsSection,#ordersSection,#dailySection,#teamSection,#profileSection{margin:0!important;border:1px solid var(--line)!important;border-radius:20px!important;background:#fff!important;padding:20px!important}
+#shopProducts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#shopProducts .card{border:1px solid var(--line)!important;border-radius:16px!important;padding:12px!important;background:#fff!important;box-shadow:0 4px 14px rgba(25,42,70,.05)!important}
+#shopProducts .card img{height:190px!important;border-radius:12px!important;object-fit:cover}
+#shopProducts .card h3{font-size:16px}
+#shopProducts .card .btn{border-radius:10px}
+#farmList .card{background:#f8fbff;color:var(--text);border:1px solid var(--line)}
+#productImagePreview img{background:#f4f7fb}
+#adminPanel{border-radius:18px;background:#fff;color:var(--text)}
+.bottom-nav{bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:3px;border:0;border-top:1px solid #e1e7ef;border-radius:18px 18px 0 0;background:rgba(255,255,255,.96);box-shadow:0 -5px 22px rgba(25,42,70,.07);backdrop-filter:blur(16px)}
+.bottom-nav button{color:#7b8798;border-radius:12px;font-size:11px;padding:7px 2px}
+.bottom-nav button span{font-size:20px}
+.bottom-nav button.active{background:#eaf8f2;color:#087e5b}
+.bottom-nav button.active:before{display:none}
+.toast{background:#173d32;color:#fff;border:1px solid #2a6a55;bottom:85px}
+.auth{border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.auth .tabs{background:#f1f5f9}
+.auth .tabs .btn.secondary{background:transparent;color:#607087}
+.auth .password-toggle{background:#f1f5f9;color:#34445c;border-color:#dce5ef}
+.page-part-hidden{display:none!important}
+#appView .page-part{animation:pageIn .22s ease both}
+@keyframes pageIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.wrap{padding:0 12px 104px}.top{margin:0 -12px 13px;padding:11px 14px}.hero{padding:23px 19px;border-radius:20px;min-height:205px}.card{padding:15px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:14px;min-height:118px}.amount{font-size:25px}#shopProducts .card img{height:165px!important}#shopSection,#farmsSection,#ordersSection,#dailySection,#teamSection,#profileSection{padding:16px!important}.bottom-nav button{font-size:10px}}
+@media(max-width:360px){.bottom-nav button span{font-size:18px}.bottom-nav button{font-size:9px}.grid{gap:8px}.stat{padding:11px}}
+</style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
 <section id="authView" class="card auth">
@@ -655,48 +711,41 @@ document.querySelectorAll(".taskBtn").forEach(b=>b.onclick=async()=>{
 });
 
 function setupSeparatePages(){
- const appView=$("appView");
- const groups={
-  home:["homeSection","homeStats"],
-  menu:["tasksSection","homeTasks","homeInfo","homeSubmissions","homeWithdrawals","shopSection","farmsSection"],
-  orders:["ordersSection"],
-  daily:["dailySection"],
-  team:["teamSection"],
-  profile:["profileSection"]
- };
+ const app=$("appView");
  const nodes={
-  homeSection:$("homeSection"),
-  homeStats:appView.querySelector(":scope > .grid"),
-  tasksSection:$("tasksSection"),
-  homeTasks:appView.querySelector(":scope > .tasks"),
-  homeInfo:$("taskMessage")?.closest(".card"),
-  homeSubmissions:$("submissionList")?.closest(".card"),
-  homeWithdrawals:$("submissionList")?.closest(".card")?.nextElementSibling,
-  shopSection:$("shopSection"),
-  farmsSection:$("farmsSection"),
-  ordersSection:$("ordersSection"),
-  dailySection:$("dailySection"),
-  teamSection:$("teamSection"),
-  profileSection:$("profileSection")
+  hero:$("homeSection"),
+  stats:app.querySelector(":scope > .grid"),
+  taskInfo:$("taskMessage")?.closest(".card"),
+  tasksTitle:$("tasksSection"),
+  taskCards:app.querySelector(":scope > .tasks"),
+  submissions:$("submissionList")?.closest(".card"),
+  withdrawal:$("submissionList")?.closest(".card")?.nextElementSibling,
+  shop:$("shopSection"), farms:$("farmsSection"),
+  orders:$("ordersSection"), daily:$("dailySection"),
+  team:$("teamSection"), profile:$("profileSection")
  };
- const allNodes=[...new Set(Object.values(nodes).filter(Boolean))];
- allNodes.forEach(node=>node.classList.add("page-part"));
- function showPage(page){
-  const active=groups[page]?page:"home";
-  const visible=new Set(groups[active].map(key=>nodes[key]).filter(Boolean));
-  allNodes.forEach(node=>node.classList.toggle("page-part-hidden",!visible.has(node)));
-  document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
-   const selected=button.dataset.page===active;
-   button.classList.toggle("active",selected);
-   button.setAttribute("aria-current",selected?"page":"false");
+ const pages={
+  home:["hero","stats"],
+  menu:["taskInfo","tasksTitle","taskCards","submissions","withdrawal","shop","farms"],
+  orders:["orders"],daily:["daily"],team:["team"],profile:["profile"]
+ };
+ const parts=[...new Set(Object.values(nodes).filter(Boolean))];
+ parts.forEach(el=>el.classList.add("page-part"));
+ function showPage(name){
+  const page=pages[name]?name:"home";
+  const visible=new Set(pages[page].map(key=>nodes[key]).filter(Boolean));
+  parts.forEach(el=>el.classList.toggle("page-part-hidden",!visible.has(el)));
+  document.querySelectorAll("#bottomNav [data-page]").forEach(btn=>{
+   const active=btn.dataset.page===page;
+   btn.classList.toggle("active",active);
+   btn.setAttribute("aria-current",active?"page":"false");
   });
   window.scrollTo({top:0,behavior:"instant"});
-  if(active==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
-  if(active==="menu"){loadShopProducts().catch(()=>{});renderFarms();}
+  if(page==="orders")loadMyShopOrders().catch(e=>toast(friendlyError(e)));
+  if(page==="menu"){loadShopProducts().catch(()=>{});renderFarms();}
+  if(page==="profile"){try{$("profileName").textContent=(currentUser?.displayName||"ব্যবহারকারী")+" · "+(currentUser?.email||"");}catch(e){}}
  }
- document.querySelectorAll("#bottomNav button[data-page]").forEach(button=>{
-  button.onclick=()=>showPage(button.dataset.page);
- });
+ document.querySelectorAll("#bottomNav [data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
  window.taskTakaShowPage=showPage;
  showPage("home");
 }
