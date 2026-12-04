@@ -447,7 +447,8 @@ async function loadAdminWithdrawals(){
  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
  const snap=await getDocs(collection(db,"demoWithdrawalRequests"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
- $("adminWithdrawals").innerHTML=rows.length?rows.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${bn(r.points)} ডেমো পয়েন্ট</strong><br><span class="muted">UID: ${escapeHtml(r.uid)} · ${r.status}</span>${r.status==="pending"?`<div class="actions"><button class="btn" data-wreview="approved" data-id="${r.id}">Approve Demo</button><button class="btn secondary" data-wreview="rejected" data-id="${r.id}">Reject</button></div>`:""}</div>`).join(""):"কোনো অনুরোধ নেই।";
+ const codes={};await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{codes[uid]=await getUsername(uid);}));
+ $("adminWithdrawals").innerHTML=rows.length?rows.map(r=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${bn(r.points)} ডেমো পয়েন্ট</strong><br><span class="muted">ইউজার: ${escapeHtml(codes[r.uid]||"TK-অজানা")} · ${r.status}</span>${r.status==="pending"?`<div class="actions"><button class="btn" data-wreview="approved" data-id="${r.id}">Approve Demo</button><button class="btn secondary" data-wreview="rejected" data-id="${r.id}">Reject</button></div>`:""}</div>`).join(""):"কোনো অনুরোধ নেই।";
  $("adminWithdrawals").querySelectorAll("[data-wreview]").forEach(b=>b.onclick=async()=>{
   b.disabled=true;
   try{await updateDoc(doc(db,"demoWithdrawalRequests",b.dataset.id),{status:b.dataset.wreview,reviewedAt:serverTimestamp()});await loadAdminWithdrawals();toast("ডেমো অনুরোধের স্ট্যাটাস আপডেট হয়েছে।");}
@@ -591,7 +592,8 @@ async function loadAdminShopOrders(){
  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
  const snap=await getDocs(collection(db,"shopOrders"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
- $("adminShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(o.productName)}</strong> — ${bn(o.demoCoinPrice)} Demo Coins<br><span class="muted">UID: ${escapeHtml(o.uid)} · ${o.status}</span>
+ const codes={};await Promise.all([...new Set(rows.map(x=>x.uid))].map(async uid=>{codes[uid]=await getUsername(uid);}));
+ $("adminShopOrders").innerHTML=rows.length?rows.map(o=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(o.productName)}</strong> — ${bn(o.demoCoinPrice)} Demo Coins<br><span class="muted">ইউজার: ${escapeHtml(codes[o.uid]||"TK-অজানা")} · ${o.status}</span>
  ${o.status==="pending"?`<div class="actions"><button class="btn" data-order-review="approved" data-id="${o.id}">Approve Demo</button><button class="btn secondary" data-order-review="rejected" data-id="${o.id}">Reject</button></div>`:""}
  </div>`).join(""):"কোনো অর্ডার নেই।";
  $("adminShopOrders").querySelectorAll("[data-order-review]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"shopOrders",b.dataset.id),{status:b.dataset.orderReview,reviewedAt:serverTimestamp()});await loadAdminShopOrders();toast("অর্ডারের ডেমো স্ট্যাটাস আপডেট হয়েছে।");}catch(e){b.disabled=false;toast(friendlyError(e));}});
@@ -674,7 +676,7 @@ async function loadAdminUsers(){
   const points=approved.reduce((n,t)=>n+(Number(t.rewardPoints)||0),0);
   return `<div style="padding:10px 0;border-bottom:1px solid var(--line)">
    <strong>${escapeHtml(u.displayName||"নাম দেওয়া হয়নি")}</strong><br>
-   <span class="muted">${escapeHtml(u.email||"ইমেইল নেই")}</span><br>
+   <span class="muted">${escapeHtml(u.email||"ইমেইল নেই")}</span><br><span class="muted">ইউজারনেম: ${escapeHtml(u.username||"তৈরি হচ্ছে…")}</span><br>
    <span class="muted">জমা: ${bn(own.length)} | অনুমোদিত: ${bn(approved.length)} | ডেমো পয়েন্ট: ${bn(points)}</span>
    <div class="actions"><button class="btn secondary" type="button" data-user-details="${escapeHtml(u.id)}">বিস্তারিত দেখুন</button></div>
    <div class="notice hidden" id="user-detail-${escapeHtml(u.id)}"></div>
