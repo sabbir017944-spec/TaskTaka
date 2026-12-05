@@ -618,8 +618,9 @@ async function loadAdminProducts(){
  const snap=await getDocs(collection(db,"shopProducts"));
  const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
  $("adminProducts").innerHTML=rows.length?rows.map(p=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><strong>${escapeHtml(p.name)}</strong> — ৳${bn(Number(p.priceBDT??p.demoCoinPrice)||0)} · কমিশন ৳${bn(Number(p.commissionBDT??p.demoCommission)||0)}<br><span class="muted">${p.active?"সক্রিয়":"বন্ধ"}</span>
- <div class="actions"><button class="btn secondary" data-product-toggle="${p.id}" data-active="${p.active?"true":"false"}">${p.active?"পণ্য বন্ধ":"পণ্য চালু"}</button></div></div>`).join(""):"কোনো পণ্য নেই।";
+ <div class="actions"><button class="btn secondary" data-product-toggle="${p.id}" data-active="${p.active?"true":"false"}">${p.active?"পণ্য বন্ধ":"পণ্য চালু"}</button><button class="btn danger" data-product-delete="${p.id}">পণ্য ডিলিট</button></div></div>`).join(""):"কোনো পণ্য নেই।";
  $("adminProducts").querySelectorAll("[data-product-toggle]").forEach(b=>b.onclick=async()=>{b.disabled=true;try{await updateDoc(doc(db,"shopProducts",b.dataset.productToggle),{active:b.dataset.active!=="true"});await loadAdminProducts();await loadShopProducts();}catch(e){b.disabled=false;toast(friendlyError(e));}});
+ $("adminProducts").querySelectorAll("[data-product-delete]").forEach(b=>b.onclick=async()=>{if(!confirm("এই পণ্যটি স্থায়ীভাবে মুছে ফেলবেন? আগের অর্ডারের রেকর্ড থাকবে।"))return;b.disabled=true;try{await deleteDoc(doc(db,"shopProducts",b.dataset.productDelete));await loadAdminProducts();await loadShopProducts();toast("পণ্য মুছে ফেলা হয়েছে।");}catch(e){b.disabled=false;toast(friendlyError(e));}});
 }
 async function loadAdminShopOrders(){
  if(!currentUser||currentUser.uid!==ADMIN_UID)return;
