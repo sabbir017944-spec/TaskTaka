@@ -556,7 +556,7 @@ let cachedShopProducts=[];
 function renderShopProducts(){
  const q=($("shopSearch")?.value||"").trim().toLocaleLowerCase();
  const filtered=cachedShopProducts.filter(p=>(String(p.name||"")+" "+String(p.description||"")).toLocaleLowerCase().includes(q));
- $("shopCount").textContent=bn(filtered.length)+"টি পণ্য";
+ const countEl=$("shopCount");if(countEl)countEl.textContent=bn(filtered.length)+"টি পণ্য";
  $("shopProducts").innerHTML=filtered.length?filtered.map(productCard).join(""):'<div class="card muted">কোনো পণ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
  $("shopProducts").querySelectorAll("[data-order-product]").forEach(b=>b.onclick=()=>requestDemoOrder(b.dataset.orderProduct));
 }
