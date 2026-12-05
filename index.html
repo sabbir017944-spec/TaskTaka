@@ -231,6 +231,21 @@ label{color:#53647b}
 @media(max-width:360px){.bottom-nav button span{font-size:18px}.bottom-nav button{font-size:9px}.grid{gap:8px}.stat{padding:11px}}
 
 .admin-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.admin-guide{display:flex;flex-direction:column;gap:4px;background:#edf9f3;border:1px solid #cceedd;color:#176447;border-radius:14px;padding:13px 15px;margin:14px 0}.admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:14px 0 20px}.admin-stats>div{background:#f5f8fc;border:1px solid #e3eaf2;border-radius:13px;padding:12px}.admin-stats small{display:block;color:#6b7b90}.admin-stats b{display:block;font-size:22px;color:#12845f;margin-top:4px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.admin-item .actions{margin:0;justify-content:flex-end}.admin-item .btn{padding:9px 12px;font-size:13px}@media(max-width:520px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-item{align-items:flex-start;flex-direction:column}.admin-item .actions{justify-content:flex-start}}
+
+/* Home dashboard refinement */
+.home-quick{margin:4px 0 18px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.home-section-head{margin-bottom:14px}.home-kicker{font-size:11px;font-weight:850;letter-spacing:1.5px;color:#12845f}
+.home-section-head h2{margin:5px 0;font-size:21px}.home-section-head p{margin:0;color:var(--muted);font-size:13px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.quick-grid button{position:relative;text-align:left;min-width:0;padding:14px 12px;border:1px solid #e4eaf1;border-radius:15px;background:linear-gradient(145deg,#fff,#f8fbfd);color:#172033;display:flex;flex-direction:column;gap:5px;font:inherit;cursor:pointer}
+.quick-grid button:active{transform:scale(.985)}
+.quick-grid .quick-icon{width:34px;height:34px;border-radius:11px;background:#e8f7f0;color:#087e5b;display:grid;place-items:center;font-size:20px;margin-bottom:4px}
+.quick-grid b{font-size:14px}.quick-grid small{font-size:11px;color:#758398;line-height:1.4;padding-right:12px}.quick-grid i{position:absolute;right:12px;bottom:12px;font-style:normal;color:#15966b;font-size:20px}
+.home-tip{display:flex;align-items:flex-start;gap:10px;margin-top:13px;padding:13px;border-radius:14px;background:#eef9f4;color:#176447}
+.home-tip>span{font-size:20px}.home-tip div{display:flex;flex-direction:column;gap:3px}.home-tip small{font-size:12px;line-height:1.5;color:#527665}
+#homeSection{min-height:190px;justify-content:center;background:radial-gradient(circle at 88% 12%,#d7f5e8 0,transparent 32%),linear-gradient(135deg,#fff 0%,#edf9f4 100%);border:1px solid #dcefe6}
+#homeSection .eyebrow{color:#12845f}.hero h1{color:#172033}.hero p{color:#607087}
+@media(max-width:600px){.home-quick{padding:16px;border-radius:17px}.quick-grid{gap:8px}.quick-grid button{padding:12px 10px}}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
@@ -309,6 +324,16 @@ label{color:#53647b}
 <div class="card stat"><small>অনুমোদিত টাস্ক</small><div class="amount" id="approvedCount">০</div><small>যাচাই সম্পন্ন</small></div>
 <div class="card stat"><small>মোট অর্ডার</small><div class="amount" id="approvedPoints">০</div><small>অর্ডারের সংখ্যা</small></div>
 <div class="card stat"><small>অ্যাকাউন্ট</small><div class="amount" style="font-size:19px">সুরক্ষিত</div><small>ব্যালেন্স ক্লায়েন্ট বদলাতে পারবে না</small></div>
+</section>
+<section id="homeQuickLinks" class="home-quick">
+ <div class="home-section-head"><div><span class="home-kicker">শর্টকাট</span><h2>দ্রুত শুরু করুন</h2><p>প্রয়োজনীয় পেজে এক ট্যাপে চলে যান</p></div></div>
+ <div class="quick-grid">
+  <button type="button" data-go-page="menu"><span class="quick-icon">▦</span><b>পণ্য দেখুন</b><small>নতুন পণ্য ব্রাউজ করুন</small><i>→</i></button>
+  <button type="button" data-go-page="orders"><span class="quick-icon">▤</span><b>আমার অর্ডার</b><small>অর্ডারের অবস্থা দেখুন</small><i>→</i></button>
+  <button type="button" data-go-page="team"><span class="quick-icon">♧</span><b>কমিউনিটি</b><small>আপডেট ও তথ্য</small><i>→</i></button>
+  <button type="button" data-go-page="profile"><span class="quick-icon">☻</span><b>আমার অ্যাকাউন্ট</b><small>প্রোফাইল তথ্য</small><i>→</i></button>
+ </div>
+ <div class="home-tip"><span>✦</span><div><b>TaskTaka-তে স্বাগতম</b><small>পণ্য, অর্ডার ও অ্যাকাউন্টের তথ্য আলাদা পেজে গুছিয়ে রাখা হয়েছে।</small></div></div>
 </section>
 <section class="card"><h2>টাস্ক যাচাই ব্যবস্থা</h2><p class="muted">টাস্ক জমা দিলে তা Firestore-এ Pending হিসেবে সংরক্ষিত হবে। অনুমোদনের আগে কোনো পয়েন্ট বা টাকা যোগ হবে না।</p><div id="taskMessage" class="notice" aria-live="polite"></div></section>
 <div id="tasksSection" class="section"><h2>নমুনা টাস্ক</h2><span class="pill">পরীক্ষামূলক</span></div>
@@ -787,6 +812,7 @@ function setupSeparatePages(){
  const nodes={
   hero:$("homeSection"),
   stats:app.querySelector(":scope > .grid"),
+  quick:$("homeQuickLinks"),
   taskInfo:$("taskMessage")?.closest(".card"),
   tasksTitle:$("tasksSection"),
   taskCards:app.querySelector(":scope > .tasks"),
@@ -797,8 +823,8 @@ function setupSeparatePages(){
   team:$("teamSection"), profile:$("profileSection")
  };
  const pages={
-  home:["hero","stats","shop"],
-  menu:["shop"],
+  home:["hero","stats","quick"],
+  menu:["shop","farms"],
   orders:["orders"],team:["team"],profile:["profile"]
  };
  const parts=[...new Set(Object.values(nodes).filter(Boolean))];
@@ -818,6 +844,7 @@ function setupSeparatePages(){
   if(page==="profile"){getUsername(currentUser.uid).then(code=>{$("profileName").textContent=(currentUser?.displayName||"ব্যবহারকারী")+" · "+code+" · "+(currentUser?.email||"");}).catch(()=>{});}
  }
  document.querySelectorAll("#bottomNav [data-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+ document.querySelectorAll("[data-go-page]").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.goPage)));
  window.taskTakaShowPage=showPage;
  showPage("home");
 }
