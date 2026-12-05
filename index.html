@@ -246,6 +246,8 @@ label{color:#53647b}
 #homeSection{min-height:190px;justify-content:center;background:radial-gradient(circle at 88% 12%,#d7f5e8 0,transparent 32%),linear-gradient(135deg,#fff 0%,#edf9f4 100%);border:1px solid #dcefe6}
 #homeSection .eyebrow{color:#12845f}.hero h1{color:#172033}.hero p{color:#607087}
 @media(max-width:600px){.home-quick{padding:16px;border-radius:17px}.quick-grid{gap:8px}.quick-grid button{padding:12px 10px}}
+
+.home-video-section{margin:14px 0 18px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px rgba(20,40,60,.05)}.home-video-heading span{font-size:10px;letter-spacing:1.5px;font-weight:850;color:#12845f}.home-video-heading h2{margin:5px 0 13px;font-size:19px}.home-video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:13px;background:#111;display:block}.home-video-empty{padding:28px 14px;border:1px dashed #cbd5df;border-radius:13px;text-align:center;color:#78869a;font-size:13px;background:#f8fafc}.home-video-caption{font-size:13px;font-weight:700;margin:10px 2px 0;color:#263348}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand"><div class="logo">T</div>TaskTaka</div><div class="userline"><button class="btn secondary" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">☀️ থিম</button><span class="pill">Secure Demo</span></div></header>
@@ -265,7 +267,15 @@ label{color:#53647b}
 </section>
 <section id="appView" class="hidden">
 <div class="userline"><span id="welcome" class="muted"></span><button class="btn secondary hidden" id="adminToggle">অ্যাডমিন প্যানেল</button><button class="btn secondary" id="logoutBtn">লগআউট</button></div>
-<section id="adminPanel" class="card hidden" style="margin:16px 0"><div class="admin-heading"><div><div class="eyebrow" style="color:#15966b">CONTROL CENTER</div><h2>অ্যাডমিন কন্ট্রোল সেন্টার</h2><p class="muted">নতুন অনুরোধ দেখুন, কাজ শেষ চিহ্নিত করুন, তারপর রেকর্ড মুছুন।</p></div><button class="btn" id="refreshAdmin">↻ রিফ্রেশ</button></div><div class="admin-guide"><b>কাজের নিয়ম</b><span>অনুরোধ যাচাই → কাজ সম্পন্ন → প্রয়োজন হলে ডিলিট</span></div><div class="admin-stats"><div><small>মোট বুকিং রেকর্ড</small><b id="adminBookingCount">০</b></div><div><small>ব্যবস্থাপনা</small><b>সহজ</b></div></div><div id="adminSubmissions" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>পণ্য ব্যবস্থাপনা — নতুন পণ্য যোগ</h3>
+<section id="adminPanel" class="card hidden" style="margin:16px 0"><div class="admin-heading"><div><div class="eyebrow" style="color:#15966b">CONTROL CENTER</div><h2>অ্যাডমিন কন্ট্রোল সেন্টার</h2><p class="muted">নতুন অনুরোধ দেখুন, কাজ শেষ চিহ্নিত করুন, তারপর রেকর্ড মুছুন।</p></div><button class="btn" id="refreshAdmin">↻ রিফ্রেশ</button></div><div class="admin-guide"><b>কাজের নিয়ম</b><span>অনুরোধ যাচাই → কাজ সম্পন্ন → প্রয়োজন হলে ডিলিট</span></div><div class="admin-stats"><div><small>মোট বুকিং রেকর্ড</small><b id="adminBookingCount">০</b></div><div><small>ব্যবস্থাপনা</small><b>সহজ</b></div></div><div id="adminSubmissions" class="notice">লোড হচ্ছে…</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>হোম পেজ ভিডিও ব্যবস্থাপনা</h3>
+<div class="card" style="background:#f2f7fb;margin:10px 0">
+<label for="homeVideoTitle">ভিডিওর শিরোনাম</label><input id="homeVideoTitle" placeholder="যেমন: TaskTaka পরিচিতি">
+<label for="homeVideoUrl">YouTube ভিডিও লিংক</label><input id="homeVideoUrl" type="url" inputmode="url" placeholder="https://youtu.be/..." >
+<div class="actions"><button class="btn" id="saveHomeVideo">হোমে ভিডিও যোগ / আপডেট</button><button class="btn secondary" id="deleteHomeVideo">ভিডিও ডিলিট</button></div>
+<div id="adminHomeVideoStatus" class="notice">হোম পেজের ভিডিও লোড হচ্ছে…</div>
+<p class="notice">YouTube-এর Public বা Unlisted ভিডিওর লিংক দিন। Private ভিডিও দেখা যাবে না।</p>
+</div>
+<h3>পণ্য ব্যবস্থাপনা — নতুন পণ্য যোগ</h3>
 <div class="card" style="background:#0e1a2b;margin:10px 0">
 <label for="productName">পণ্যের নাম</label><input id="productName" placeholder="যেমন: টি-শার্ট">
 <label for="productImage">গ্যালারি থেকে পণ্যের ছবি</label><input id="productImage" type="file" accept="image/*"><div id="productImagePreview" class="notice">এখনো ছবি নির্বাচন করা হয়নি।</div>
@@ -319,6 +329,7 @@ label{color:#53647b}
 <div class="actions"><button class="btn secondary" type="button" onclick="document.getElementById('logoutBtn').click()">লগআউট</button></div>
 </section>
 <section id="homeSection" class="hero"><div class="eyebrow">ছোট কাজ • পরিষ্কার হিসাব</div><h1>কাজ সম্পন্ন করুন, অগ্রগতি দেখুন</h1><p>TaskTaka-এর নমুনা ড্যাশবোর্ড। এখানে দেখানো টাস্ক, পয়েন্ট ও উত্তোলনের অনুরোধ পরীক্ষামূলক—কোনো বাস্তব টাকা বা পেমেন্ট নেই।</p></section>
+<section id="homeVideoSection" class="home-video-section"><div class="home-video-heading"><span>FEATURED VIDEO</span><h2 id="homeVideoHeading">TaskTaka ভিডিও</h2></div><div id="homeVideoContent" class="home-video-empty">এখনো কোনো ভিডিও যোগ করা হয়নি।</div></section>
 <section class="grid">
 <div class="card stat"><small>পর্যালোচনাধীন টাস্ক</small><div class="amount" id="pendingCount">০</div><small>অ্যাডমিন যাচাই করবে</small></div>
 <div class="card stat"><small>অনুমোদিত টাস্ক</small><div class="amount" id="approvedCount">০</div><small>যাচাই সম্পন্ন</small></div>
@@ -763,6 +774,51 @@ async function loadAdminUsers(){
   };
  });
 }
+function youtubeEmbedUrl(raw){
+ try{
+  const u=new URL(String(raw||"").trim());
+  let id="";
+  if(u.hostname==="youtu.be")id=u.pathname.split("/").filter(Boolean)[0]||"";
+  else if(["youtube.com","www.youtube.com","m.youtube.com"].includes(u.hostname)){
+   if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
+   else if(/^\/(embed|shorts)\//.test(u.pathname))id=u.pathname.split("/")[2]||"";
+  }
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?"https://www.youtube-nocookie.com/embed/"+id:"";
+ }catch(e){return "";}
+}
+async function loadHomeVideo(){
+ const snap=await getDoc(doc(db,"homeVideos","featured"));
+ const host=$("homeVideoContent"),title=$("homeVideoHeading");
+ if(!snap.exists()){host.className="home-video-empty";host.textContent="এখনো কোনো ভিডিও যোগ করা হয়নি।";return;}
+ const data=snap.data(),embed=youtubeEmbedUrl(data.url);
+ if(!embed){host.className="home-video-empty";host.textContent="ভিডিও লিংকটি সঠিক নয়।";return;}
+ title.textContent=data.title||"TaskTaka ভিডিও";
+ host.className="";
+ host.innerHTML='<iframe class="home-video-frame" src="'+embed+'" title="TaskTaka ভিডিও" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><div class="home-video-caption">'+escapeHtml(data.title||"")+'</div>';
+ if(currentUser?.uid===ADMIN_UID){
+  $("homeVideoTitle").value=data.title||"";
+  $("homeVideoUrl").value=data.url||"";
+  $("adminHomeVideoStatus").textContent="বর্তমান ভিডিও: "+(data.title||"শিরোনাম নেই");
+ }
+}
+$("saveHomeVideo").onclick=async()=>{
+ if(!currentUser||currentUser.uid!==ADMIN_UID){toast("শুধু অ্যাডমিন ভিডিও যোগ করতে পারবেন।");return;}
+ const title=$("homeVideoTitle").value.trim(),url=$("homeVideoUrl").value.trim();
+ if(!title){toast("ভিডিওর শিরোনাম লিখুন।");return;}
+ if(!youtubeEmbedUrl(url)){toast("সঠিক YouTube ভিডিও লিংক দিন।");return;}
+ const b=$("saveHomeVideo");b.disabled=true;
+ try{await setDoc(doc(db,"homeVideos","featured"),{title,url,updatedAt:serverTimestamp(),updatedBy:currentUser.uid});await loadHomeVideo();$("adminHomeVideoStatus").textContent="ভিডিও হোম পেজে যোগ হয়েছে।";toast("হোম পেজের ভিডিও আপডেট হয়েছে।");}
+ catch(e){toast(friendlyError(e));}
+ finally{b.disabled=false;}
+};
+$("deleteHomeVideo").onclick=async()=>{
+ if(!currentUser||currentUser.uid!==ADMIN_UID)return;
+ if(!confirm("হোম পেজের ভিডিওটি মুছে ফেলবেন?"))return;
+ const b=$("deleteHomeVideo");b.disabled=true;
+ try{await deleteDoc(doc(db,"homeVideos","featured"));$("homeVideoTitle").value="";$("homeVideoUrl").value="";await loadHomeVideo();$("adminHomeVideoStatus").textContent="ভিডিও মুছে ফেলা হয়েছে।";toast("ভিডিও ডিলিট হয়েছে।");}
+ catch(e){toast(friendlyError(e));}
+ finally{b.disabled=false;}
+};
 async function loadAdminSubmissions(){
  if(!currentUser || currentUser.uid!==ADMIN_UID)return;
  await loadAdminUsers();
@@ -811,6 +867,7 @@ function setupSeparatePages(){
  const app=$("appView");
  const nodes={
   hero:$("homeSection"),
+  video:$("homeVideoSection"),
   stats:app.querySelector(":scope > .grid"),
   quick:$("homeQuickLinks"),
   taskInfo:$("taskMessage")?.closest(".card"),
@@ -823,7 +880,7 @@ function setupSeparatePages(){
   team:$("teamSection"), profile:$("profileSection")
  };
  const pages={
-  home:["hero","stats","quick"],
+  home:["hero","video","stats","quick"],
   menu:["shop","farms"],
   orders:["orders"],team:["team"],profile:["profile"]
  };
@@ -865,7 +922,7 @@ onAuthStateChanged(auth,async user=>{
  $("profileName").textContent=(user.displayName||"ব্যবহারকারী")+" · "+(user.email||"");
  try{const username=await ensureUserProfile(user);$("welcome").textContent="স্বাগতম, "+(user.displayName||"ব্যবহারকারী")+" · "+username;$("profileName").textContent=(user.displayName||"ব্যবহারকারী")+" · "+username+" · "+(user.email||"");}catch(e){toast("প্রোফাইল তথ্য আপডেট হয়নি: "+friendlyError(e));}
  renderFarms();
- const jobs=[loadSubmissions,loadFarmBookings,loadGoatFarmDemo,loadShopProducts,loadMyShopOrders];
+ const jobs=[loadHomeVideo,loadSubmissions,loadFarmBookings,loadGoatFarmDemo,loadShopProducts,loadMyShopOrders];
  const results=await Promise.allSettled(jobs.map(fn=>fn()));
  const failed=results.find(x=>x.status==="rejected");
  if(failed)toast("কিছু তথ্য লোড হয়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।");
