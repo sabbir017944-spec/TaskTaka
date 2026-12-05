@@ -157,7 +157,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update: if isAdmin()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']);
-      allow delete: if false;
+      allow delete: if isAdmin();
     }
 
     // Demo order requests only: no coin deduction, wallet credit, or payment.
